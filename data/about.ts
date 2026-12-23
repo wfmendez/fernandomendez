@@ -77,18 +77,18 @@ export const certifications: { name: string; issuer: string }[] = [
 
 export const volunteering = [
   {
-    title: 'Online Seminar Teacher (English)',
+    title: 'Online Seminary Teacher (English)',
     org: 'The Church of Jesus Christ of Latter-day Saints',
-    period: 'Sep 2025 — Present',
+    period: 'Sep 2025 — 2026',
     description:
-      'Teach weekly religion classes in English to American teenagers — preparing slides and activities, and leading weekly conversations on an online platform.',
+      'Taught weekly religion classes in English to American teenagers — prepared slides and activities, and led weekly conversations on an online platform.',
   },
   {
     title: 'Volunteer English Instructor',
     org: 'English Connect · The Church of Jesus Christ',
     period: 'Feb 2021 — Sep 2025',
     description:
-      'Helped 100+ students of all ages reach English proficiency — with several admitted to English-speaking universities and others securing jobs that required English.',
+      'Helped 200+ students of all ages reach English proficiency — with several admitted to English-speaking universities and others securing jobs that required English.',
   },
   {
     title: 'Full-time Volunteer Missionary',

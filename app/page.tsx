@@ -14,7 +14,7 @@ import {
 } from '@/data/site';
 
 const description =
-  'Fernando Mendez — AI Product Engineer building complete AI-powered products: LLM systems, AI agents and automation with TypeScript, Python, Next.js, FastAPI and Flutter. Based in Czechia, open to relocation and remote roles.';
+  'Fernando Mendez — AI Product Engineer building complete AI-powered products: LLM systems, AI agents and automation with TypeScript, Python, Next.js, FastAPI and Flutter. Based in Caracas, Venezuela, open to relocation and remote roles.';
 const socialDescription =
   'Building complete AI-powered products, from problem definition to production.';
 
@@ -73,7 +73,7 @@ export default function HomePage() {
             </h1>
             <p className="hero-subtitle">
               AI Product Engineer who builds complete software products powered by AI, from problem definition
-              to production. Based in Czechia, open to relocating to the EU, UK or US, or to working remotely with teams anywhere.
+              to production. Based in Caracas, Venezuela, open to relocating to the EU, UK or US, or to working remotely with teams anywhere.
             </p>
             <div className="hero-actions">
               <a href="#projects" className="btn btn-primary">

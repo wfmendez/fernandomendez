@@ -36,11 +36,11 @@ export const timeline: TimelineEntry[] = [
     skills: ['AI Products', 'WebSockets', 'Dashboards', 'Claude Code'],
   },
   {
-    period: 'Sep 2026 — Present',
+    period: 'Sep 2026 — Dec 2026',
     title: 'AV Specialist & Technical Support (Internship)',
     company: 'Cumorah Academy · Načeradec, Czechia · On-site',
     description:
-      'Set up, test and maintain the computers, projectors, displays and sound for classes, workshops and campus events, and give on-site support to students, teachers and staff.',
+      'Set up, tested and maintained the computers, projectors, displays and sound for classes, workshops and campus events, and gave on-site support to students, teachers and staff.',
     skills: ['Technical Support', 'AV Systems', 'Troubleshooting'],
   },
   {
@@ -98,11 +98,11 @@ export type HistoryEntry = {
 
 export const history: HistoryEntry[] = [
   {
-    period: 'Sep 2026 — Present',
+    period: 'Sep 2026 — Dec 2026',
     role: 'AV Specialist & Technical Support (Internship)',
     company: 'Cumorah Academy · Načeradec, Czechia · On-site',
     description:
-      'Set up, configure and maintain computers, projectors, displays, microphones and speakers for classes, workshops and campus events. Diagnose hardware, software and connectivity issues and support students, teachers and staff on site.',
+      'Set up, configured and maintained computers, projectors, displays, microphones and speakers for classes, workshops and campus events. Diagnosed hardware, software and connectivity issues and supported students, teachers and staff on site.',
     tags: ['Technical Support', 'AV Systems', 'Troubleshooting'],
     highlight: 0,
   },
