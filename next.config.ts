@@ -9,6 +9,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Keep `next dev` from writing an AGENTS.md into the repo.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       { source: '/(.*)', headers: securityHeaders },

@@ -531,7 +531,7 @@ export const cases: CaseStudy[] = [
   {
     slug: 'trayecto',
     name: 'Trayecto',
-    eyebrow: 'Own product · 2026',
+    eyebrow: 'Own product · since Nov 2025',
     tagline: 'Your future has no borders.',
     intro:
       'An AI system for people in Latin America who want an international remote career. It started as FPY Academy, a learning platform, split into two products, Vision and Ascend, and in October became a single journey: get to know yourself, plan the move, apply.',
@@ -543,7 +543,7 @@ export const cases: CaseStudy[] = [
     },
     mobile: { src: trayectoMobile, alt: 'Trayecto home page on a phone' },
     facts: [
-      { label: 'Dates', value: 'Apr 17 – Oct 20, 2026' },
+      { label: 'Dates', value: 'Since Nov 2025 · code from Apr 17, 2026' },
       { label: 'Role', value: 'Founder · design and development' },
       { label: 'Stack', value: 'Next.js 15 · Prisma · NextAuth · Groq' },
     ],
@@ -565,8 +565,8 @@ export const cases: CaseStudy[] = [
         date: 'Apr 17',
         weekId: 'april',
         kind: 'launch',
-        title: 'Day one: the FPY Academy MVP',
-        text: 'It started as a learning platform. On its first day it already had course search, quizzes, PDF completion certificates, Google sign-in, file uploads and a welcome email.',
+        title: 'Day one of code: the FPY Academy MVP',
+        text: 'The project began in November 2025; the code starts here, as a learning platform. On its first day it already had course search, quizzes, PDF completion certificates, Google sign-in, file uploads and a welcome email.',
       },
       {
         date: 'Apr 18',

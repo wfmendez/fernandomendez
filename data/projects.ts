@@ -27,7 +27,7 @@ export const clientProjects: Project[] = [
     slug: 'trayecto',
     name: 'Trayecto',
     kind: 'Product',
-    context: 'Founder · trayecto.app · 2026',
+    context: 'Founder · trayecto.app · since Nov 2025',
     summary:
       'An AI system that helps people in Latin America build an international remote career, told as one journey on an illustrated map: get to know yourself, plan the move, apply. From personality tests to CV, cover letters and interviews. It began as FPY Academy, a learning platform.',
     tags: ['Next.js 15', 'TypeScript', 'Prisma', 'Groq', 'NextAuth', 'PWA'],
@@ -180,7 +180,7 @@ export const sideProjects: Project[] = [
       'Monitors RSS and Reddit, scores trending topics with Gemini and Llama 3.3, and drafts posts for human review, with per-draft token and cost transparency.',
     tags: ['FastAPI', 'Celery', 'Gemini', 'React'],
     cover: { icon: 'graph', tone: 'ink' },
-    github: 'https://github.com/wfmendez',
+    github: 'https://github.com/wfmendez/content-flow',
   },
 ];
 
@@ -324,16 +324,6 @@ export const archiveProjects: ArchiveProject[] = [
   },
   {
     year: '2026',
-    title: 'Cumorah Life',
-    description:
-      'A classroom game in English for phones: sixteen mini-games follow a student’s day. The teacher opens a room, shares a QR code and up to 60 students play a tournament at their own pace.',
-    tags: ['JavaScript', 'Node.js', 'Socket.IO', 'Three.js'],
-    highlight: 1,
-    href: 'https://github.com/wfmendez/cumorah-life-campus-challenge',
-    linkKind: 'github',
-  },
-  {
-    year: '2026',
     title: 'Trayecto',
     description:
       'An AI system for building an international remote career from Latin America, formerly FPY Academy. One journey on an illustrated map: personality tests and a free AI compass report, then CV builder, cover letters, application board and remote job search. In Spanish, English and Portuguese.',
@@ -349,7 +339,7 @@ export const archiveProjects: ArchiveProject[] = [
       'An open-source SaaS that automates the content cycle: monitors RSS/Reddit, scores trending topics with AI, drafts LinkedIn/blog posts, newsletter review dashboard with full AI cost transparency. End-to-end Playwright tested.',
     tags: ['FastAPI', 'Celery', 'Gemini', 'Llama 3.3', 'React'],
     highlight: 2,
-    href: 'https://github.com/wfmendez',
+    href: 'https://github.com/wfmendez/content-flow',
     linkKind: 'github',
   },
   {
@@ -377,7 +367,7 @@ export const archiveProjects: ArchiveProject[] = [
       "A dApp on Ethereum mainnet for browsing any wallet's NFT collection. Integrates Wagmi for wallet connection and the Alchemy API for NFT metadata retrieval. Uses React Query to keep state synchronized with the chain.",
     tags: ['React', 'TypeScript', 'Wagmi', 'Ethers.js', 'Alchemy API'],
     highlight: 2,
-    href: 'https://github.com/wfmendez',
+    href: 'https://github.com/wfmendez/hey-view-my-nfts',
     linkKind: 'github',
   },
   {
@@ -387,7 +377,7 @@ export const archiveProjects: ArchiveProject[] = [
       'A full-stack web application focused on real-time data handling. Implemented React component-based architecture, RESTful API on Node.js/Express, MongoDB Atlas database, and Cloudinary for image optimization.',
     tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Cloudinary'],
     highlight: 2,
-    href: 'https://github.com/wfmendez',
+    href: 'https://github.com/wfmendez/adorable-turtles',
     linkKind: 'github',
   },
   {
@@ -397,7 +387,7 @@ export const archiveProjects: ArchiveProject[] = [
       'A donation dApp on the Polygon network bringing transparency to charitable giving. Smart contracts written in Solidity to manage secure donation flows, developed and tested locally with Hardhat before mainnet deployment.',
     tags: ['Solidity', 'Hardhat', 'Polygon Network', 'Smart Contracts'],
     highlight: 2,
-    href: 'https://github.com/wfmendez',
+    href: 'https://github.com/wfmendez/dona-pol',
     linkKind: 'github',
   },
 ];

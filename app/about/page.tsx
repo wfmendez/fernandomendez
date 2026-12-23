@@ -10,7 +10,7 @@ import { SITE_URL, personJsonLd, websiteRef, type NavItem } from '@/data/site';
 
 const title = 'About — Fernando Mendez | AI Product Engineer';
 const description =
-  'Get to know Fernando Mendez — an AI Product Engineer from Venezuela, based in Czechia and open to relocation. Skills, professional experience, education, certifications, and volunteer leadership.';
+  'Get to know Fernando Mendez — an AI Product Engineer based in Caracas, Venezuela, and open to relocation. Skills, professional experience, education, certifications, and volunteer leadership.';
 const socialDescription =
   'Skills, professional experience, education, certifications, and volunteer leadership — the story behind the work.';
 
@@ -107,7 +107,7 @@ export default function AboutPage() {
                 <span className="index-card-title">Fernando Mendez</span>
                 <dl>
                   <div><dt>Role</dt><dd>AI product engineer</dd></div>
-                  <div><dt>Based in</dt><dd>Czechia until Dec 2026 · remote</dd></div>
+                  <div><dt>Based in</dt><dd>Caracas, Venezuela · remote</dd></div>
                   <div><dt>Building with</dt><dd>Next.js, TypeScript, Python, Flutter</dd></div>
                   <div><dt>Studying</dt><dd>B.S. Software Development, BYU-Idaho</dd></div>
                   <div><dt>Speaks</dt><dd>Spanish (native) &amp; English (B2)</dd></div>
