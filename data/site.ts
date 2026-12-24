@@ -22,7 +22,7 @@ export const personJsonLd = {
   url: `${SITE_URL}/`,
   image: OG_IMAGE,
   email: `mailto:${EMAIL}`,
-  address: { '@type': 'PostalAddress', addressCountry: 'CZ' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Caracas', addressCountry: 'VE' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Brigham Young University–Idaho' },
   knowsAbout: [
     'Artificial Intelligence', 'Large Language Models', 'RAG', 'Chatbots', 'AI Agents',

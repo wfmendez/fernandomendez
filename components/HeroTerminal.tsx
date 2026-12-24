@@ -34,7 +34,7 @@ export default function HeroTerminal() {
     <figure className="term" aria-label="Terminal: profile, commit count and latest logbook entries">
       <div className="term-bar" aria-hidden="true">
         <span className="term-dots"><i /><i /><i /></span>
-        <span className="term-title">fernando@cz — ~/work</span>
+        <span className="term-title">fernando@ve — ~/work</span>
       </div>
       <div className="term-body">
         <p className="term-line" style={next()}>

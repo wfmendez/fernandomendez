@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
     BUILD_REF: process.env.VERCEL_GIT_COMMIT_REF ?? 'main',
     BUILD_DATE: new Date().toISOString(),
   },
+  // Keep `next dev` from writing an AGENTS.md into the repo.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       { source: '/(.*)', headers: securityHeaders },
