@@ -6,7 +6,6 @@ export const collabMap: CaseStudy = {
   slug: 'collab-map',
   name: 'Collab Map',
   eyebrow: 'Collab Collective Studio · 2026',
-  tagline: 'Every store, on one map.',
   intro:
     'A field-sales platform for teams that visit more than 5,000 retail stores. Managers follow every brand and territory on one live map; reps check in from their phones, store by store. The system is private, so this page tells how it works instead of showing it.',
   figure: 'collab-map',

@@ -67,7 +67,7 @@ if (out) {
   put('/*{{STYLE}}*/', read('style.css'));
   put('/*{{STILLS}}*/{}', stills);
   put('/*{{SCRIPT}}*/', js);
-  html = html.replaceAll('href="/', 'href="https://fernandomendez.online/');
+  html = html.replaceAll('href="/', 'href="https://www.fernandomendez.online/');
   const file = path.resolve(out);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);

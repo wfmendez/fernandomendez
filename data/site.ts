@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://fernandomendez.online';
+export const SITE_URL = 'https://www.fernandomendez.online';
 export const SITE_NAME = 'Fernando Mendez';
 export const SITE_TITLE = 'Fernando Mendez — AI Product Engineer';
 export const OG_IMAGE = `${SITE_URL}/assets/og-image.png`;
@@ -21,7 +21,6 @@ export const personJsonLd = {
   image: OG_IMAGE,
   email: `mailto:${EMAIL}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Caracas', addressCountry: 'VE' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Brigham Young University–Idaho' },
   knowsAbout: [
     'Artificial Intelligence', 'Large Language Models', 'RAG', 'Chatbots', 'AI Agents',
     'Automation', 'Next.js', 'TypeScript', 'React', 'Node.js', 'Python', 'FastAPI', 'Flutter', 'Web3',

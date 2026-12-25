@@ -54,7 +54,8 @@ export type CaseStudy = {
   slug: string;
   name: string;
   eyebrow: string;
-  tagline: string;
+  // The client's or the product's own line, quoted. Missing when it has none.
+  tagline?: string;
   intro: string;
   // Missing for private systems.
   url?: string;
@@ -97,14 +98,14 @@ export const cases: CaseStudy[] = [
     },
     mobile: { src: cilMobile, alt: 'Cíl practice screen on a phone, with the bottom navigation bar' },
     facts: [
-      { label: 'Dates', value: 'Sep 29 – 30, 2026' },
+      { label: 'Dates', value: 'Since Sep 29, 2026' },
       { label: 'Platforms', value: 'Android · Windows · Web' },
       { label: 'Stack', value: 'Flutter · Vercel Functions · Groq / Anthropic' },
     ],
     stats: [
       { value: '240', label: 'exam questions' },
       { value: '22', label: 'writing tasks' },
-      { value: '33', label: 'commits' },
+      { value: '33', label: 'commits in the first two days' },
     ],
     weeks: [
       { id: 'launch-day', label: 'Sep 29 · Launch day' },
@@ -226,7 +227,7 @@ if (!looksLikeEnglish(text)) {
   {
     slug: 'amarhte',
     name: 'Amarhte',
-    eyebrow: 'Client case · 2026',
+    eyebrow: 'Client case · NexDevp · 2026',
     tagline: 'Start with amarhte.',
     intro:
       'A website for an integral-wellbeing studio in Madrid offering emotional support, therapeutic Reiki, Ayurvedic massage and coaching. Most visitors arrive not knowing where to start, so the site is built to guide them instead of selling to them.',

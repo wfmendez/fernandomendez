@@ -98,7 +98,7 @@ export default async function CaseStudyPage({ params }: Params) {
             </a>
             <span className="section-label">{study.eyebrow}</span>
             <h1 className="case-title">{study.name}</h1>
-            <p className="case-tagline">&ldquo;{study.tagline}&rdquo;</p>
+            {study.tagline && <p className="case-tagline">&ldquo;{study.tagline}&rdquo;</p>}
             <p className="case-intro">{study.intro}</p>
             <div className="case-links">
               {study.url && (

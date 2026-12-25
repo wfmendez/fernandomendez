@@ -4,6 +4,7 @@ export type LiveProject = { slug: string; name: string; href: string; tags: stri
 export const liveProjects: LiveProject[] = [
   { slug: 'trayecto', name: 'Trayecto', href: 'https://trayecto.app', tags: ['Next.js 15', 'TypeScript', 'Prisma', 'Groq', 'NextAuth', 'PWA'] },
   { slug: 'sally-dress', name: 'Sally Dress', href: 'https://sally-dress.com', tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Izipay', 'Claude'] },
+  { slug: 'sce-core', name: 'SCE Core', href: 'https://scecore.app', tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Resend'] },
   { slug: 'cil', name: 'Cíl', href: 'https://cambridge-helper-cumorah.vercel.app', tags: ['Flutter', 'Dart', 'Vercel Functions', 'Groq', 'Anthropic'] },
   { slug: 'amarhte', name: 'Amarhte', href: 'https://amarhte.com', tags: ['Next.js 16', 'TypeScript', 'next-intl', 'Cal.com'] },
   { slug: 'perez-rojas', name: 'Pérez Rojas Abogados', href: 'https://www.perezrojasabogados.com/es', tags: ['Next.js 16', 'TypeScript', 'next-intl', 'Resend', 'Tailwind CSS'] },
@@ -11,7 +12,6 @@ export const liveProjects: LiveProject[] = [
   { slug: 'tina-cabrera', name: 'Tina Cabrera', href: 'https://www.tinacbeautysalon.com', tags: ['Next.js 16', 'TypeScript', 'Supabase'] },
   { slug: 'kenhion-allen', name: 'Kenhion Allen', href: 'https://kenhionallen.com', tags: ['Next.js 16', 'TypeScript', 'Zod', 'react-pdf', 'Playwright'] },
   { slug: 'estaca-caracas', name: 'Estaca Caracas', href: 'https://www.estacacaracas.com', tags: ['HTML', 'CSS', 'JavaScript', 'Vercel Functions', 'Groq'] },
-  { slug: 'cumorah-games', name: 'Cumorah classroom games', href: 'https://cumorah-academy-party.vercel.app', tags: ['Node.js', 'Socket.IO', 'Three.js', 'QR rooms'] },
 ];
 
 // Everything, by year, for the archive page.
@@ -24,6 +24,10 @@ export type ArchiveProject = {
   highlight: number;
   href?: string;
   linkKind?: 'live' | 'github';
+  // Said in place of the link when there is none. Private unless set.
+  noLink?: string;
+  // Slug of the logbook page under /work, when one exists.
+  caseSlug?: string;
 };
 
 export const archiveProjects: ArchiveProject[] = [
@@ -36,12 +40,13 @@ export const archiveProjects: ArchiveProject[] = [
     highlight: 2,
     href: 'https://sally-dress.com',
     linkKind: 'live',
+    caseSlug: 'sally-dress',
   },
   {
     year: '2026',
     title: 'Tina Cabrera',
     description:
-      'Website for a hair and beauty salon in Tres Olivos, Madrid: online booking, a page per specialty for local search, and an admin panel for services, prices and photos.',
+      'Website for a hair and beauty salon in Tres Olivos, Madrid: online booking, a page per specialty for local search, and an admin panel for services, prices and photos. Built through NexDevp.',
     tags: ['Next.js 16', 'TypeScript', 'Supabase'],
     highlight: 2,
     href: 'https://www.tinacbeautysalon.com',
@@ -74,8 +79,7 @@ export const archiveProjects: ArchiveProject[] = [
       'A classroom party game in English: five Houses, a 3D diorama based on the Cumorah campus map and three arcade mini-games. The teacher runs each round from a shared room that up to 60 students join by QR code.',
     tags: ['Node.js', 'Socket.IO', 'Three.js', 'QR rooms'],
     highlight: 2,
-    href: 'https://cumorah-academy-party.vercel.app',
-    linkKind: 'live',
+    noLink: 'Offline',
   },
   {
     year: '2026',
@@ -84,8 +88,7 @@ export const archiveProjects: ArchiveProject[] = [
       'Website in Portuguese for group trips that mix art (fios) and nature (trilhas), with an interactive 3D scene.',
     tags: ['Next.js 16', 'Tailwind CSS', 'Three.js', 'React Three Fiber'],
     highlight: 2,
-    href: 'https://entre-fios-e-trilhas.vercel.app',
-    linkKind: 'live',
+    noLink: 'Offline',
   },
   {
     year: '2026',
@@ -109,7 +112,7 @@ export const archiveProjects: ArchiveProject[] = [
     year: '2026',
     title: 'Pérez Rojas Abogados',
     description:
-      'A bilingual (ES/EN) website for a Madrid criminal defense firm specialised in economic crime, compliance and EPPO cases: confidential consultation requests, a 24/7 emergency line, publications and an Of Counsel page.',
+      'A bilingual (ES/EN) website for a Madrid criminal defense firm specialised in economic crime, compliance and EPPO cases: confidential consultation requests, a 24/7 emergency line, publications and an Of Counsel page. Built through NexDevp.',
     tags: ['Next.js 16', 'TypeScript', 'next-intl', 'Resend'],
     highlight: 2,
     href: 'https://www.perezrojasabogados.com/es',
@@ -119,7 +122,7 @@ export const archiveProjects: ArchiveProject[] = [
     year: '2026',
     title: 'SCE Core',
     description:
-      'Contributor and maintainer on an internal PWA for SCE International to create, approve and execute budgets, with real-time expense tracking, in-app and email notifications and document downloads.',
+      'A business management app for SCE International, in Utah, built at NexDevp: budgets, approvals by role, live margins and real-time expense tracking, with in-app and email notifications and document downloads.',
     tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Resend'],
     highlight: 2,
     href: 'https://scecore.app',
@@ -134,16 +137,18 @@ export const archiveProjects: ArchiveProject[] = [
     highlight: 2,
     href: 'https://cambridge-helper-cumorah.vercel.app',
     linkKind: 'live',
+    caseSlug: 'cil',
   },
   {
     year: '2026',
     title: 'Amarhte',
     description:
-      'A trilingual (ES/EN/PT) website for a wellbeing studio in Madrid. It guides visitors to the right support path with a feelings selector, a guided breathing pause and an Ayurvedic dosha test. Visitors pick a treatment and continue on WhatsApp or book through Cal.com, with 301 redirects from the old site.',
+      'A trilingual (ES/EN/PT) website for a wellbeing studio in Madrid. It guides visitors to the right support path with a feelings selector, a guided breathing pause and an Ayurvedic dosha test. Visitors pick a treatment and continue on WhatsApp or book through Cal.com, with 301 redirects from the old site. Built through NexDevp.',
     tags: ['Next.js 16', 'TypeScript', 'next-intl', 'Cal.com', 'i18n'],
     highlight: 2,
     href: 'https://amarhte.com',
     linkKind: 'live',
+    caseSlug: 'amarhte',
   },
   {
     year: '2026',
@@ -154,6 +159,7 @@ export const archiveProjects: ArchiveProject[] = [
     highlight: 2,
     href: 'https://kenhionallen.com',
     linkKind: 'live',
+    caseSlug: 'kenhion-allen',
   },
   {
     year: '2026',
@@ -164,6 +170,7 @@ export const archiveProjects: ArchiveProject[] = [
     highlight: 2,
     href: 'https://www.estacacaracas.com',
     linkKind: 'live',
+    caseSlug: 'estaca-caracas',
   },
   {
     year: '2026',
@@ -184,7 +191,7 @@ export const archiveProjects: ArchiveProject[] = [
     linkKind: 'github',
   },
   {
-    year: '2026',
+    year: '2025',
     title: 'Trayecto',
     description:
       'An AI system for building an international remote career from Latin America. One journey on an illustrated map: personality tests and a free AI compass report, then CV builder, cover letters, application board and remote job search. In Spanish, English and Portuguese.',
@@ -192,6 +199,7 @@ export const archiveProjects: ArchiveProject[] = [
     highlight: 2,
     href: 'https://trayecto.app',
     linkKind: 'live',
+    caseSlug: 'trayecto',
   },
   {
     year: '2026',
@@ -210,6 +218,7 @@ export const archiveProjects: ArchiveProject[] = [
       'An operations platform coordinating field reps across 5,000+ retail stores. Real-time map dashboard with route optimizer (NN → 2-opt → Or-opt → 3-opt), Kalman-smoothed GPS check-ins, and turn-by-turn navigation. Reps log visits 4× faster.',
     tags: ['Next.js', 'TypeScript', 'Supabase', 'PostGIS', 'Google Maps'],
     highlight: 2,
+    caseSlug: 'collab-map',
   },
   {
     year: '2026',

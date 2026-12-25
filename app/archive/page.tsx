@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Logo from '@/components/Logo';
@@ -106,8 +107,8 @@ export default function ArchivePage() {
                       <Tags tags={project.tags} highlight={project.highlight} />
                     </td>
                     <td className="col-links">
-                      {project.href ? (
-                        <div className="archive-links">
+                      <div className="archive-links">
+                        {project.href ? (
                           <a
                             href={project.href}
                             target="_blank"
@@ -122,10 +123,15 @@ export default function ArchivePage() {
                           >
                             {project.linkKind === 'live' ? <ExternalIcon /> : <GitHubIcon />}
                           </a>
-                        </div>
-                      ) : (
-                        <span className="archive-tag">Private</span>
-                      )}
+                        ) : (
+                          <span className="archive-tag">{project.noLink ?? 'Private'}</span>
+                        )}
+                        {project.caseSlug && (
+                          <Link href={`/work/${project.caseSlug}`} className="archive-log" aria-label={`Read the ${project.title} logbook`}>
+                            Logbook
+                          </Link>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}

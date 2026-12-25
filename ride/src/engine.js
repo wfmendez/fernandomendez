@@ -235,7 +235,7 @@ async function viajeStart(){
   let seen_={calls:0,tris:0};
   function draw(){
     const wet=water.visible,lv=LEVEL[q],ao=lv[3]?.85*(1-smooth((cover-.86)/.12)):0;castShadows(sites[cur]);   // deep in a passage there is nothing to seat: its fog is all the picture
-    if(wet){U.uClip.value=level;const wk=U.uWk.value,ws=U.uWs.value;U.uWk.value=U.uWs.value=0;gl.setRenderTarget(R.ref);gl.setClearColor(0,0);gl.clear();gl.render(world,mirror);U.uWk.value=wk;U.uWs.value=ws}
+    if(wet){U.uClip.value=level;const wk=U.uWk.value,ws=U.uWs.value,rf=U.uRef.value;U.uWk.value=U.uWs.value=0;U.uRef.value=null;gl.setRenderTarget(R.ref);gl.setClearColor(0,0);gl.clear();gl.render(world,mirror);U.uWk.value=wk;U.uWs.value=ws;U.uRef.value=rf}
     U.uClip.value=-1e5;
     if(ao>.01){const ink=gl.state.buffers.color,m=cam.layers.mask;U.uShP.value=1;gl.setRenderTarget(R.dz);ink.setMask(false);ink.setLocked(true);gl.clear(false,true,false);
       cam.layers.set(3);gl.render(world,cam);cam.layers.mask=m;ink.setLocked(false);ink.setMask(true);U.uShP.value=0}
@@ -375,5 +375,6 @@ async function viajeStart(){
     async still(key,quality=.74,s){await this.freeze(key,s,11,true);frozen();return canvas.toDataURL('image/webp',quality)}
   };
   requestAnimationFrame(()=>{root.classList.add('live');mode()});
+  setTimeout(()=>document.querySelectorAll('.panel img').forEach(i=>i.loading='eager'),4000);   // the panels' pictures, before anybody gets there
 }
 viajeStart().catch(e=>{console.error(e);goFlat()});

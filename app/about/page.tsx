@@ -98,6 +98,7 @@ export default function AboutPage() {
       />
       <Navbar items={navItems} ctaHref="/#contact" logoHref="/" />
 
+      <main>
       {/* ===================== ABOUT ===================== */}
       <section id="about">
         <div className="container">
@@ -117,9 +118,9 @@ export default function AboutPage() {
             </div>
             <div className="about-text">
               <span className="section-label reveal-up">About Me</span>
-              <h2 className="section-title reveal-up">
+              <h1 className="section-title reveal-up">
                 From idea to <span className="marker">AI-powered products</span>
-              </h2>
+              </h1>
               <p className="about-body reveal-up">
                 I&apos;m an AI Product Engineer pursuing a Bachelor of Software Development at BYU-Idaho. I take an
                 idea from problem definition to production — product flows, frontend, backend, databases, AI
@@ -261,6 +262,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <Footer brandHref="/" topHref="#about" />
     </>
