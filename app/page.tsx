@@ -6,12 +6,14 @@ import Footer from '@/components/Footer';
 import HeroTerminal from '@/components/HeroTerminal';
 import JsonLd from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
+import ProjectCard from '@/components/ProjectCard';
 import ProjectChapter from '@/components/ProjectChapter';
+import Quotes from '@/components/Quotes';
 import { ArrowIcon, GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from '@/components/icons';
 import activity from '@/data/activity.json';
-import { clientProjects, sideProjects } from '@/data/projects';
+import { clientProjects, featuredProjects, moreProjects, sideProjects } from '@/data/projects';
 import {
-  CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, PHONE_DISPLAY, SITE_TITLE, SITE_URL, WHATSAPP_URL,
+  CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, OG_IMAGES, PHONE_DISPLAY, SITE_TITLE, SITE_URL, WHATSAPP_URL,
   personJsonLd, type NavItem,
 } from '@/data/site';
 
@@ -28,8 +30,8 @@ export const metadata: Metadata = {
     'Automation', 'n8n', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'Flutter', 'React',
   ],
   alternates: { canonical: '/' },
-  openGraph: { title: SITE_TITLE, description: socialDescription, url: '/' },
-  twitter: { title: SITE_TITLE, description: socialDescription },
+  openGraph: { title: SITE_TITLE, description: socialDescription, url: '/', images: OG_IMAGES },
+  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: socialDescription },
 };
 
 const navItems: NavItem[] = [
@@ -39,6 +41,13 @@ const navItems: NavItem[] = [
   { href: '/about#experience', label: 'Experience' },
   { href: '/about#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },
+];
+
+// What the work changed, each one linked to its project below.
+const results = [
+  { value: '5,000+', label: 'stores on one map', project: 'Collab Map', href: '#collab-map' },
+  { value: '4×', label: 'faster visit logging', project: 'Collab Map', href: '#collab-map' },
+  { value: '30 → 2 min', label: 'daily planning', project: 'CocinerHosp', href: '#cocinerhosp' },
 ];
 
 const monthYear = (iso: string) =>
@@ -91,43 +100,20 @@ export default function HomePage() {
                 <span>Download CV</span>
               </a>
             </div>
+            <ul className="hero-results">
+              {results.map(r => (
+                <li key={r.label}>
+                  <a href={r.href}>
+                    <strong>{r.value}</strong>
+                    <span>{r.label}</span>
+                    <small>{r.project}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <HeroTerminal />
-        </div>
-      </section>
-
-      {/* ===================== ACTIVITY ===================== */}
-      <section id="activity" className="section activity" aria-labelledby="activity-title">
-        <div className="container">
-          <div className="activity-head">
-            <header className="section-head">
-              <span className="section-label">Activity</span>
-              <h2 id="activity-title" className="section-title">
-                <mark className="marker">{activity.total.toLocaleString('en-US')} commits</mark> since {monthYear(activity.from)}.
-              </h2>
-              <p className="section-intro">
-                Every commit I authored in my own, client and volunteer repositories, counted from their git
-                history. My work at Collab Collective lives in their repositories and is not included.
-              </p>
-            </header>
-            <dl className="activity-stats">
-              <div><dt>Repositories</dt><dd>{activity.repos}</dd></div>
-              <div><dt>Days with commits</dt><dd>{activity.activeDays}</dd></div>
-              <div><dt>Shipped to production</dt><dd>{clientProjects.filter(p => p.link).length}</dd></div>
-            </dl>
-          </div>
-          <figure className="activity-figure">
-            <div className="activity-scroll">
-              <ActivityGraph />
-            </div>
-            <figcaption>
-              <span>Commits per day, {formatDay(activity.from)} – {formatDay(activity.to)}</span>
-              <span className="activity-legend" aria-hidden="true">
-                Less <i className="ag-l0" /><i className="ag-l1" /><i className="ag-l2" /><i className="ag-l3" /><i className="ag-l4" /> More
-              </span>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
@@ -137,18 +123,24 @@ export default function HomePage() {
           <header className="section-head">
             <span className="section-label">Selected work</span>
             <h2 className="section-title">
-              Every project, <mark className="marker">logged</mark> from kickoff to launch.
+              The work, and the <mark className="marker">decisions</mark> behind it.
             </h2>
             <p className="section-intro">
-              What I built, for whom, and the decisions along the way. Client projects and my own products
-              come with a dated logbook of how they were made.
+              What I built, for whom, and what changed. Projects with a logbook also show how they were made.
             </p>
           </header>
 
           <div className="chapters">
-            {clientProjects.map((project, i) => (
+            {featuredProjects.map((project, i) => (
               <ProjectChapter key={project.slug} project={project} index={i + 1} />
             ))}
+          </div>
+
+          <div className="more-work">
+            <h3 className="section-label">More work</h3>
+            <ul className="cards">
+              {moreProjects.map(project => <ProjectCard key={project.slug} project={project} />)}
+            </ul>
           </div>
 
           <div className="side-projects reveal-up">
@@ -183,6 +175,42 @@ export default function HomePage() {
               <ArrowIcon />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <Quotes />
+
+      {/* ===================== ACTIVITY ===================== */}
+      <section id="activity" className="section activity" aria-labelledby="activity-title">
+        <div className="container">
+          <div className="activity-head">
+            <header className="section-head">
+              <span className="section-label">Activity</span>
+              <h2 id="activity-title" className="section-title">
+                <mark className="marker">{activity.total.toLocaleString('en-US')} commits</mark> since {monthYear(activity.from)}.
+              </h2>
+              <p className="section-intro">
+                Every commit I authored in my own, client and volunteer repositories, counted from their git
+                history. My work at Collab Collective lives in their repositories and is not included.
+              </p>
+            </header>
+            <dl className="activity-stats">
+              <div><dt>Repositories</dt><dd>{activity.repos}</dd></div>
+              <div><dt>Days with commits</dt><dd>{activity.activeDays}</dd></div>
+              <div><dt>Shipped to production</dt><dd>{clientProjects.filter(p => p.link).length}</dd></div>
+            </dl>
+          </div>
+          <figure className="activity-figure">
+            <div className="activity-scroll">
+              <ActivityGraph />
+            </div>
+            <figcaption>
+              <span>Commits per day, {formatDay(activity.from)} – {formatDay(activity.to)}</span>
+              <span className="activity-legend" aria-hidden="true">
+                Less <i className="ag-l0" /><i className="ag-l1" /><i className="ag-l2" /><i className="ag-l3" /><i className="ag-l4" /> More
+              </span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

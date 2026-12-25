@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties } from 'react';
 import activity from '@/data/activity.json';
-import { cases } from '@/data/cases';
+import { datedCases } from '@/data/cases';
 
 const shortDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' });
@@ -22,7 +22,7 @@ const Cmd = ({ children }: { children: string }) => (
 // entries, all read from the site's data so it stays current on every build.
 // Lines are server-rendered in full; CSS only staggers how they appear.
 export default function HeroTerminal() {
-  const latest = [...cases]
+  const latest = [...datedCases]
     .sort((a, b) => b.updated.localeCompare(a.updated))
     .slice(0, 4)
     .map(c => ({ slug: c.slug, name: c.slug.split('-')[0], date: shortDate(c.updated), title: c.entries[c.entries.length - 1].title }));

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     url: '/archive',
     images: [{ url: '/assets/og-image.png', width: 1200, height: 630, alt: title }],
   },
-  twitter: { title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 function Tags({ tags, highlight }: { tags: string[]; highlight: number }) {

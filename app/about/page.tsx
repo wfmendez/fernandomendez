@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
 import { certifications, education, skills, volunteering, type SkillIcon } from '@/data/about';
 import { timeline } from '@/data/experience';
-import { SITE_URL, personJsonLd, websiteRef, type NavItem } from '@/data/site';
+import { OG_IMAGES, SITE_URL, personJsonLd, websiteRef, type NavItem } from '@/data/site';
 
 const title = 'About — Fernando Mendez | AI Product Engineer';
 const description =
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     'Automation', 'n8n', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'Flutter', 'React', 'Venezuela',
   ],
   alternates: { canonical: '/about' },
-  openGraph: { type: 'profile', title, description: socialDescription, url: '/about' },
-  twitter: { title, description: socialDescription },
+  openGraph: { type: 'profile', title, description: socialDescription, url: '/about', images: OG_IMAGES },
+  twitter: { card: 'summary_large_image', title, description: socialDescription },
 };
 
 const navItems: NavItem[] = [

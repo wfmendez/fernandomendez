@@ -1,4 +1,6 @@
 import type { StaticImageData } from 'next/image';
+import { collabMap } from './case-collab-map';
+import { sallyDress } from './case-sally-dress';
 import amarhteHome from '@/assets/projects/amarhte-home.jpg';
 import amarhteMobile from '@/assets/projects/amarhte-mobile.jpg';
 import amarhtePaths from '@/assets/projects/amarhte-paths.jpg';
@@ -21,10 +23,11 @@ import trayectoMobile from '@/assets/projects/trayecto-mobile.jpg';
 import trayectoQuiz from '@/assets/projects/trayecto-quiz.jpg';
 import trayectoVision from '@/assets/projects/trayecto-vision.jpg';
 
-export type LogKind = 'launch' | 'decision' | 'design' | 'build' | 'content';
+export type LogKind = 'problem' | 'launch' | 'decision' | 'design' | 'build' | 'content' | 'result';
 
 export type LogEntry = {
-  date: string;
+  // Missing in logbooks told by decisions instead of by date.
+  date?: string;
   kind: LogKind;
   title: string;
   text: string;
@@ -46,19 +49,25 @@ export type CodeExcerpt = {
   href?: string;
 };
 
-// A client project told as a dated logbook, built from its git history.
+// A project told as a logbook, usually dated and built from its git history.
 export type CaseStudy = {
   slug: string;
   name: string;
   eyebrow: string;
   tagline: string;
   intro: string;
-  url: string;
+  // Missing for private systems.
+  url?: string;
   // Date of the latest logbook entry (ISO), for the sitemap and metadata.
-  updated: string;
+  // Missing when the logbook has no dates.
+  updated?: string;
+  // Replaces the "day by day" heading of dated logbooks.
+  heading?: { title: string; intro: string };
   // Extra links shown next to the main URL (downloads, source code…).
   links?: { href: string; label: string }[];
-  cover: { src: StaticImageData; alt: string };
+  cover?: { src: StaticImageData; alt: string };
+  // A drawing shown instead of the cover when there is nothing to screenshot.
+  figure?: 'collab-map';
   mobile?: { src: StaticImageData; alt: string };
   facts: { label: string; value: string }[];
   stats: { value: string; label: string }[];
@@ -67,6 +76,8 @@ export type CaseStudy = {
 };
 
 export const cases: CaseStudy[] = [
+  collabMap,
+  sallyDress,
   {
     slug: 'cil',
     name: 'Cíl',
@@ -581,7 +592,7 @@ if (!looksLikeEnglish(text)) {
     eyebrow: 'Own product · since Nov 2025',
     tagline: 'Your future has no borders.',
     intro:
-      'An AI system for people in Latin America who want an international remote career. It started as FPY Academy, a learning platform, split into two products, Vision and Ascend, and in October became a single journey: get to know yourself, plan the move, apply.',
+      'An AI system for people in Latin America who want an international remote career. It started as a learning platform, split into two products, Vision and Ascend, and in October became a single journey: get to know yourself, plan the move, apply.',
     url: 'https://trayecto.app',
     updated: '2026-10-20',
     cover: {
@@ -612,7 +623,7 @@ if (!looksLikeEnglish(text)) {
         date: 'Apr 17',
         weekId: 'april',
         kind: 'launch',
-        title: 'Day one of code: the FPY Academy MVP',
+        title: 'Day one of code: the MVP',
         text: 'The project began in November 2025; the code starts here, as a learning platform. On its first day it already had course search, quizzes, PDF completion certificates, Google sign-in, file uploads and a welcome email.',
       },
       {
@@ -690,7 +701,7 @@ if (!looksLikeEnglish(text)) {
         date: 'Jun 29',
         weekId: 'rebrand',
         kind: 'decision',
-        title: 'FPY Academy becomes Trayecto',
+        title: 'The platform becomes Trayecto',
         text: 'A complete rebrand, down to the data model: fields were renamed in code and mapped to the existing columns, so no data had to move.',
       },
       {
@@ -777,5 +788,7 @@ if (!looksLikeEnglish(text)) {
     ],
   },
 ];
+
+export const datedCases = cases.filter((c): c is CaseStudy & { updated: string } => !!c.updated);
 
 export const getCase = (slug: string) => cases.find(c => c.slug === slug);

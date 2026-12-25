@@ -1,21 +1,22 @@
 # Fernando Mendez — Portfolio
 
 A developer portfolio built with **Next.js (App Router) + TypeScript**. The design is a working
-notebook ("Cuaderno"): ruled paper, ink, a red margin line and handwritten notes. Client projects
-are shown as large chapters, each with a dated logbook of how it was built.
+notebook ("Cuaderno"): ruled paper, ink, a red margin line and handwritten notes. The
+featured projects are shown as large chapters and the rest as cards; most have a logbook of how
+they were built.
 
 ```
 ├── app/
 │   ├── layout.tsx         # Root layout: fonts, shared metadata, page effects
 │   ├── globals.css        # Site-wide styles (responsive, reduced-motion, touch handling)
-│   ├── page.tsx           # Home: hero, featured projects, contact
+│   ├── page.tsx           # Home: hero, projects, client quotes, activity, contact
 │   ├── about/page.tsx     # About: bio, skills, experience, education, service
 │   ├── archive/           # Full project + work history tables (page.tsx, archive.css)
 │   ├── work/[slug]/       # Project logbooks (case studies) generated from data/cases.ts
 │   ├── not-found.tsx      # Branded 404
 │   ├── robots.ts          # /robots.txt
 │   └── sitemap.ts         # /sitemap.xml
-├── components/            # Navbar, Footer, ProjectChapter, HandNote, ContactForm, icons…
+├── components/            # Navbar, Footer, ProjectChapter, ProjectCard, HandNote, ContactForm, icons…
 ├── data/                  # Page content: projects, case logbooks, experience, skills, site constants
 ├── assets/projects/       # Project screenshots (imported by data/cases.ts)
 ├── lib/                   # Scroll effects

@@ -117,9 +117,9 @@
 .log-source { font: 400 0.75rem/1.4 var(--font-mono); color: var(--muted) !important; }
 .log-figure { margin-top: 18px; max-width: 560px; transform: rotate(-0.8deg); }
 
-.kind-launch .log-kind { color: var(--moss); }
-.kind-launch .log-body::before { border-color: var(--moss); }
-.kind-content .log-kind { color: var(--ink-2); }
+.kind-launch .log-kind, .kind-result .log-kind { color: var(--moss); }
+.kind-launch .log-body::before, .kind-result .log-body::before { border-color: var(--moss); }
+.kind-content .log-kind, .kind-problem .log-kind { color: var(--ink-2); }
 .kind-decision .log-kind { color: var(--signal); transform: rotate(-2deg); }
 .kind-decision .log-body::before { background: var(--signal); border-color: var(--signal); }
 .kind-decision .log-body h3 { background: linear-gradient(transparent 62%, rgba(210, 69, 30, 0.16) 62%); }
@@ -185,11 +185,13 @@
 .log-filter button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .log-filter button[aria-pressed='true'] span { background: rgba(255, 255, 255, 0.16); color: var(--paper); }
 .log-entries[data-filter] .log-entry { display: none; }
+.log-entries[data-filter='problem'] .kind-problem,
 .log-entries[data-filter='launch'] .kind-launch,
 .log-entries[data-filter='decision'] .kind-decision,
 .log-entries[data-filter='design'] .kind-design,
 .log-entries[data-filter='build'] .kind-build,
-.log-entries[data-filter='content'] .kind-content { display: grid; }
+.log-entries[data-filter='content'] .kind-content,
+.log-entries[data-filter='result'] .kind-result { display: grid; }
 
 /* Code excerpts */
 .code {

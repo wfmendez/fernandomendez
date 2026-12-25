@@ -1,5 +1,5 @@
 import { cases } from './cases';
-import { clientProjects } from './projects';
+import { clientProjects, featuredProjects } from './projects';
 import { CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from './site';
 
 // One entry in the command palette (⌘K). Plain data, so the server can build
@@ -21,6 +21,17 @@ export type Command = {
 export const commands: Command[] = [
   { id: 'home', group: 'Pages', label: 'Home', href: '/' },
   { id: 'work', group: 'Pages', label: 'Selected work', href: '/#projects', keywords: 'projects portfolio' },
+  // Featured work with neither a logbook nor a site opens its chapter.
+  ...featuredProjects
+    .filter(p => !p.caseSlug && !p.link)
+    .map(p => ({
+      id: `work-${p.slug}`,
+      group: 'Pages' as const,
+      label: p.name,
+      hint: 'Selected work',
+      keywords: `${p.context} ${p.tags.join(' ')}`,
+      href: `/#${p.slug}`,
+    })),
   { id: 'about', group: 'Pages', label: 'About', href: '/about', keywords: 'bio profile' },
   { id: 'skills', group: 'Pages', label: 'Skills', href: '/about#skills', keywords: 'stack expertise' },
   { id: 'experience', group: 'Pages', label: 'Experience', href: '/about#experience', keywords: 'jobs roles career' },
