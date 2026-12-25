@@ -3,23 +3,23 @@
    projects), written into src/stills.json under the id of the beat's section.
    Run it when the places are finished, then build again:
 
-     node build.mjs && node stills.mjs && node build.mjs
+     node ride/build.mjs --out ride/.preview/viaje.html && node ride/stills.mjs
 
    It opens viaje.html in a headless Edge or Chrome (which must draw WebGL), stops the clock at every rest and keeps the picture
-   without the words' shade, as a WebP of 1360 x 850: the first one inside src/stills.json, the others as img/still-<id>.webp beside the page.
-     --page <file>    the built page (default viaje.html)        --json <file>  where to write (default src/stills.json)
+   without the words' shade, as a WebP of 1360 x 850: the first one inside src/stills.json, the others as img/still-<id>.webp.
+     --page <file>    the built page (default .preview/viaje.html) --json <file>  where to write (default src/stills.json)
      --only lima,sally-dress   these beats only (ids of their sections); the others keep what they have
      --port <n>       debugging port (default 9377)               --browser <path to msedge or chrome>
      --size 1360x850  --quality 0.62  --wait 2500 (ms before the first picture)
    Needs Node 22 or later. No dependencies. */
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {spawn} from 'node:child_process'; import {fileURLToPath,pathToFileURL} from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url)), arg=process.argv.slice(2), opt=(n,d)=>{const i=arg.indexOf('--'+n);return i>=0&&arg[i+1]?arg[i+1]:d};
-const page=path.resolve(opt('page',path.join(here,'viaje.html'))), json=path.resolve(opt('json',path.join(here,'src','stills.json'))), port=+opt('port',9377);
+const page=path.resolve(opt('page',path.join(here,'.preview','viaje.html'))), json=path.resolve(opt('json',path.join(here,'src','stills.json'))), port=+opt('port',9377);
 const [W,H]=opt('size','1360x850').split('x').map(Number), quality=+opt("quality",.62), only=opt('only')?.split(',');
 const exe=[opt('browser'),process.env.BROWSER,'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge','/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser','/usr/bin/microsoft-edge'].find(p=>p&&fs.existsSync(p));
 if(!exe){console.error('No Edge or Chrome found. Say where it is with --browser <path>.');process.exit(1)}
-if(!fs.existsSync(page)){console.error('No page at '+page+'. Run "node build.mjs" first.');process.exit(1)}
+if(!fs.existsSync(page)){console.error('No page at '+page+'. Run "node ride/build.mjs --out ride/.preview/viaje.html" first.');process.exit(1)}
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'viaje-stills-')), sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const b=spawn(exe,['--headless=new','--remote-debugging-port='+port,'--user-data-dir='+dir,'--no-first-run','--hide-scrollbars','--enable-unsafe-swiftshader','about:blank'],{stdio:'ignore'});
 let code=0;
@@ -44,7 +44,7 @@ try{
     if(q.id==='top')out[q.id]=s;else{const f='img/still-'+q.id+'.webp';fs.mkdirSync(path.join(here,'img'),{recursive:true});fs.writeFileSync(path.join(here,f),Buffer.from(s.slice(s.indexOf(',')+1),'base64'));out[q.id]=f}
     console.log(`${q.id.padEnd(13)} ${q.key.padEnd(10)} at ${String(q.s).padStart(4)} m  ${(s.length/1024).toFixed(0)} KB`)}
   fs.writeFileSync(json,JSON.stringify(out));
-  console.log(`${path.relative(process.cwd(),json)||json}  ${(JSON.stringify(out).length/1024).toFixed(0)} KB for ${Object.keys(out).length} of ${n} beats. Now run: node build.mjs`);
+  console.log(`${path.relative(process.cwd(),json)||json}  ${(JSON.stringify(out).length/1024).toFixed(0)} KB for ${Object.keys(out).length} of ${n} beats. Now run: npm run ride`);
   if(errs.length)console.warn('The page reported:\n  '+errs.slice(0,5).join('\n  '));
   ws.close();
 }catch(e){console.error('stills: '+e.message);code=1}

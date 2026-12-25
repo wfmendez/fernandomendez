@@ -36,7 +36,7 @@ img,svg{max-width:100%}
 .bar [hidden]{display:none!important}
 .bar a,.bar button{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap;text-shadow:0 0 14px rgba(20,16,26,.9),0 0 3px rgba(20,16,26,.6)}
 .bar a:hover,.bar button:hover{text-decoration:underline;text-decoration-thickness:1px}
-.bar nav{display:flex;gap:clamp(18px,2.4vw,38px)}
+.bar nav{display:flex;gap:clamp(18px,2.4vw,38px)}.bar nav a{min-width:44px;justify-content:center}
 .bar .me{transition:opacity .6s}
 .js.opening .bar .me{opacity:0}
 .js.opening .bar .me:focus-visible{opacity:1}
@@ -46,20 +46,24 @@ main{position:relative;z-index:2;overflow-x:clip}
 /* ---------- The beats ----------
    Without the ride (no script, or no WebGL) every beat is an ordinary section. With it, a beat holds for --hold hundredths of
    a screen of scroll, and --lead hundredths lie between the beat before and this one: a place holds for about half a screen,
-   a project for about one, and the short roll from a place to its project carries the change from the name to the panel. */
-.leg{--hold:46;--lead:74;position:relative}
-.leg.project{--hold:92;--lead:32}
-.leg.project:not([data-rest="0"]){--lead:28}
+   a project for a little less than one, and the short roll from a place to its project carries the change from the name to the panel.
+   A frame is pinned --wing hundredths longer at both ends (WING in ride.js), so that it is not carried by the scroll while it comes and goes. */
+.leg{--hold:46;--lead:74;--wing:24;position:relative}
+.leg.project{--hold:84;--lead:40}
+.leg.project:not([data-rest="0"]){--lead:42}
+#miami,#andes,#caracas{--lead:84}                 /* here the name of a chapter crosses too */
 .frame{position:relative;min-height:100vh;min-height:100svh;padding:0 var(--edge);display:flex;flex-direction:column;justify-content:flex-start}
 .place .frame{min-height:72vh}
-.js:not(.flat) .leg{height:calc((109 + var(--hold))*1vh);height:calc((109 + var(--hold))*1svh);margin-top:calc((var(--lead) - 109)*1vh);margin-top:calc((var(--lead) - 109)*1svh)}
-.js:not(.flat) .leg{scroll-margin-top:calc((4 + .45*var(--hold))*-1svh)}   /* a link from another page stops where the beat holds, as settle() in ride.js */
-.js:not(.flat) #top{height:125vh;height:125svh;margin-top:0}
-.js:not(.flat) #contact{height:115vh;height:115svh}
-.js:not(.flat) .frame{position:sticky;top:0;height:100vh;height:100svh;min-height:0;will-change:opacity}
-.jump .frame,.cut .frame{transition:opacity .32s ease}
+.js:not(.flat) .leg{--h:calc(100 + 2*var(--wing));height:calc((var(--h) + var(--hold))*1vh);height:calc((var(--h) + var(--hold))*1svh);margin-top:calc((var(--lead) - var(--h))*1vh);margin-top:calc((var(--lead) - var(--h))*1svh);pointer-events:none}   /* a section lies over the one before it: only its frame can be touched, and only while it is there */
+.js:not(.flat) .leg{scroll-margin-top:calc((var(--wing) + .45*var(--hold))*-1svh)}   /* a link from another page stops where the beat holds, as settle() in ride.js */
+.js:not(.flat) #top{height:144vh;height:144svh;margin-top:0}
+.js:not(.flat) #contact{height:135vh;height:135svh}
+.js:not(.flat) .frame{position:sticky;top:0;height:100vh;height:100svh;min-height:0;will-change:opacity;pointer-events:auto}
+/* a leap from the menu, and reduced motion: the old words dissolve first, then the new ones */
+.jump .frame,.cut .frame{transition:opacity .16s ease}
+.jump .frame.on,.cut .frame.on{transition:opacity .22s ease .16s}
 
-.words{position:relative;width:min(27em,42vw);margin-top:15vh;transform:translate3d(0,calc(var(--in,0)*10px - var(--out,0)*14px),0)}
+.words{position:relative;width:min(27em,42vw);margin-top:15vh;transform:translate3d(0,calc(var(--in,0)*34px - var(--out,0)*34px),0)}
 .right .words{margin-left:auto;width:min(26em,39vw)}
 .words::before{content:"";position:absolute;z-index:-1;inset:-90px -130px -100px -150px;
   background:radial-gradient(closest-side,rgba(20,16,26,.52),rgba(20,16,26,.3) 52%,rgba(20,16,26,0))}
@@ -98,7 +102,7 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
 .chapter{text-align:center;font-size:clamp(22px,2vw,32px);padding:12vh var(--edge) 4vh;position:relative;z-index:1}
 .js:not(.flat) .chapter{position:fixed;left:0;right:0;top:44%;padding:0 var(--edge);opacity:0;pointer-events:none;transform:translate3d(calc(var(--x,0)*-5vw),-50%,0);
   text-shadow:0 0 18px rgba(20,16,26,.9),0 0 4px rgba(20,16,26,.75)}
-.js:not(.flat) .chapter::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1040px,100%);height:320px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(20,16,26,.48),rgba(20,16,26,.42) 22%,rgba(20,16,26,.26) 48%,rgba(20,16,26,.10) 74%,rgba(20,16,26,0))}
+.js:not(.flat) .chapter::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1300px,170%);height:520px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(20,16,26,.26),rgba(20,16,26,.235) 18%,rgba(20,16,26,.165) 38%,rgba(20,16,26,.085) 58%,rgba(20,16,26,.025) 80%,rgba(20,16,26,0))}
 
 /* ---------- A project panel ----------
    Every panel sits in the same place, has the same size and comes and goes the same way. Everything inside it is the brand's. */
@@ -107,7 +111,7 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
 #about .frame{padding-top:0;padding-bottom:0;justify-content:flex-start;align-items:stretch}
 .panel{--sx:-1;position:relative;flex:none;width:var(--pw);max-width:100%;display:flex;flex-direction:column;
   font-size:clamp(13.5px,min(calc(5.6px + 1.15vh),1.11vw),17.5px);line-height:1.45;font-weight:400;letter-spacing:0;font-feature-settings:normal;text-align:left;
-  transform:translate3d(calc(var(--sx)*(var(--in,0) + var(--out,0))*38px),0,0)}
+  transform:translate3d(calc(var(--sx)*(var(--in,0) + var(--out,0))*(100% + var(--edge) + 70px)),0,0);will-change:transform}   /* from beyond the edge of the screen, shadow and all */
 .right .panel{--sx:1}
 .js:not(.flat) .panel{height:100%;max-height:860px}
 .panel h3,.panel p,.panel ul,.panel figure{margin:0}
@@ -155,12 +159,12 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
 .b-sally .shot{order:1;margin:0 1.5em}
 .b-sally .laptop{--bz:#2e2624;--deck:#efe6df;--deck2:#cfc1b8;margin-right:9cqw}
 .b-sally .phone{--bz:#2e2624;position:absolute;right:1.5%;bottom:0;height:80cqh;box-shadow:-10px 14px 30px -14px rgba(46,38,36,.45)}
-.b-sally .part{order:2;margin-top:1.05em;padding:.7em 1.6em .75em;background:#efd9d3;font-size:.96em;line-height:1.4}
+.b-sally .part{order:2;margin-top:1.05em;padding:.7em 1.6em .75em;background:#efd9d3;font-size:max(13px,.96em);line-height:1.4}
 .b-sally .part .k{display:inline;color:#7a3644;letter-spacing:.06em;margin-right:.35em}
 .b-sally .part .k::after{content:":"}
 .b-sally .part em{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.4em;line-height:1.15;margin-top:.1em}
 .b-sally .facts{order:3;display:grid;grid-template-columns:1fr 1fr;margin:0 1.5em;border-bottom:1px solid #e9ddd7}
-.b-sally .facts li{padding:.75em .9em;font-size:.95em;line-height:1.35;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.b-sally .facts li{padding:.75em .9em;font-size:max(13px,.95em);line-height:1.35;display:flex;align-items:center;justify-content:center;text-wrap:balance}
 .b-sally .facts li+li{border-left:1px solid #e9ddd7}
 .b-sally .stack{order:4;padding:.65em 1.5em .85em;font-weight:300;font-size:max(13px,.88em);color:#5e4f4a}
 .b-sally .stack .k{display:inline;color:#a0505e;font-weight:400;letter-spacing:.06em;margin-right:.35em}
@@ -183,7 +187,7 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
 .b-sce .stack{display:flex;align-items:baseline;gap:.9em;background:#eef2f8;border:1px solid #c8d3e2;border-radius:12px;padding:.55em .95em}
 .b-sce .stack .k{flex:none;margin:0}
 .b-sce .stack .v{background:none;border:0;border-radius:0;padding:0}
-.b-sce .go{justify-content:center;min-height:3.1em;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:max(13px,.88em);letter-spacing:.05em;text-transform:uppercase;box-shadow:0 4px 6px -1px rgba(29,78,216,.3),0 2px 4px -2px rgba(29,78,216,.3);transition:filter .2s}
+.b-sce .go{justify-content:center;min-height:max(44px,3.1em);border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:max(13px,.88em);letter-spacing:.05em;text-transform:uppercase;box-shadow:0 4px 6px -1px rgba(29,78,216,.3),0 2px 4px -2px rgba(29,78,216,.3);transition:filter .2s}
 .b-sce .go:hover{filter:brightness(1.1)}
 
 /* --- Amarhte: warm paper, a light serif whose last words turn italic and terracotta, a dash before each label, a pill --- */
@@ -234,7 +238,7 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
 .b-tina .part .k{font-family:Parisienne,"Brush Script MT",cursive;font-size:1.9em;line-height:1.05;color:#5f6a3a}
 .b-tina .stack{font-size:max(13px,.94em);color:#4a4741}
 .b-tina .stack .k{display:inline;font-weight:500;letter-spacing:.1em;color:#7d642e;margin-right:.4em}
-.b-tina .go{align-self:center;justify-content:center;min-height:3.25em;padding:0 1.8em;border-radius:999px;border:2px solid #5f6a3a;background:#5f6a3a;color:#fff;font-weight:500;font-size:1.1em;letter-spacing:.02em;transition:background .2s,color .2s}
+.b-tina .go{align-self:center;justify-content:center;min-height:max(44px,3.25em);padding:0 1.8em;border-radius:999px;border:2px solid #5f6a3a;background:#5f6a3a;color:#fff;font-weight:500;font-size:1.1em;letter-spacing:.02em;transition:background .2s,color .2s}
 .b-tina .go:hover{background:#fff;color:#4a5330}
 
 /* --- Trayecto: a night page with a faint grid, one large serif line that ends in emerald italic, a pill that glows --- */
@@ -253,7 +257,7 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
 .b-trayecto .stack{grid-area:stack;color:#9baad0;font-size:max(13px,.92em)}
 .b-trayecto .shot{grid-area:shot;flex:none;width:min(15em,var(--pw)*.42);align-self:stretch}
 .b-trayecto .phone{--bz:#0f1e3d;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 50px -10px rgba(32,195,131,.4)}
-.b-trayecto .go{grid-area:go;justify-self:start;min-height:46px;padding:0 1.6em;border-radius:999px;background:linear-gradient(90deg,#4edea3,#5bf5ae);color:#060d1a;font-weight:700;font-size:.96em;box-shadow:0 0 34px -8px rgba(78,222,163,.65)}
+.b-trayecto .go{grid-area:go;justify-self:start;min-height:46px;padding:0 1.6em;border-radius:999px;background:linear-gradient(90deg,#4edea3,#5bf5ae);color:#060d1a;font-weight:700;font-size:max(13px,.96em);box-shadow:0 0 34px -8px rgba(78,222,163,.65)}
 .b-trayecto .go:hover{background:#5bf5ae}
 
 /* --- Cíl: ink on warm paper, flat cards with a thin rule at their left, chips, gold for what matters --- */
@@ -273,7 +277,7 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
 .b-cil .stack li{border:1px solid #dad5c9;border-radius:999px;padding:.22em .8em;font-weight:600;font-size:max(13px,.84em);background:#faf7f0}
 .b-cil .shot{grid-area:shot;flex:none;width:min(14.6em,var(--pw)*.41);align-self:stretch}
 .b-cil .phone{--bz:#12203a;box-shadow:0 18px 30px -18px rgba(18,32,58,.5)}
-.b-cil .go{grid-area:go;justify-self:start;min-height:3.2em;padding:0 1.45em;border-radius:11px;background:#12203a;color:#faf7f0;font-weight:650;font-size:1em;transition:background .2s}
+.b-cil .go{grid-area:go;justify-self:start;min-height:max(44px,3.2em);padding:0 1.45em;border-radius:11px;background:#12203a;color:#faf7f0;font-weight:650;font-size:1em;transition:background .2s}
 .b-cil .go:hover{background:#263657}
 
 /* ---------- The line, with its stops ---------- */
@@ -292,6 +296,7 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
 .line li:first-child a::before{left:19px;margin-left:0}.line li:last-child a::before{left:auto;right:19px}
 .line a:hover span{text-decoration:underline;text-decoration-thickness:1px}
 .line [aria-current]::before{background:#ffd9a0;box-shadow:0 0 0 4px rgba(255,205,140,.28)}
+.line .arriving::before{background:#1c1a1e;box-shadow:0 0 0 2px #ffd9a0}     /* the place, before its project: a ring that is not filled yet */
 .line .ch{display:none;position:absolute;left:0;bottom:calc(100% - 3px);font-weight:500;font-size:13px;color:var(--paper);white-space:nowrap;text-shadow:0 0 12px rgba(20,16,26,.95),0 0 3px rgba(20,16,26,.7)}
 .line .ch::before{content:"";position:absolute;left:0;top:calc(100% + 2px);width:1px;height:8px;background:rgba(246,238,227,.55)}
 .line .hop,.line .where{display:none}
@@ -316,7 +321,8 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
   .line .hop:disabled{opacity:.4;cursor:default}
   .line .where{display:flex;flex-direction:column;align-items:center;margin-top:1px;font-size:15px;line-height:1.2;white-space:nowrap;text-shadow:0 0 14px rgba(20,16,26,.95),0 0 3px rgba(20,16,26,.7)}
   .line .where small{font-size:13px;color:var(--soft)}
-  .line .where.arriving span{color:var(--soft)}.line .where.arriving small{color:var(--paper)}
+  /* the place beat says one thing, the place, on one line; the project beat says the project, and where it is in small */
+  .line .where.arriving span{display:none}.line .where.arriving small{font-size:16px;line-height:34px;color:var(--paper)}
 }
 
 @media (max-width:999px){.hint{bottom:76px}}
@@ -338,7 +344,8 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
   /* the panel becomes a sheet over the lower part: its own compact form, never taller than its room, the scene above it */
   .project .frame{padding:0 8px var(--foot);justify-content:flex-end;align-items:stretch}
   #about .frame{padding:0 var(--edge)}
-  .panel,.right .panel{--sx:0;width:auto;font-size:14px;line-height:1.4;transform:translate3d(0,calc((var(--in,0) + var(--out,0))*48px),0)}
+  .panel,.right .panel{--sx:0;width:auto;font-size:14px;line-height:1.4;transform:translate3d(0,calc((var(--in,0) + var(--out,0))*(100% + 4px)),0)}
+  .js:not(.flat) .project:not(#about) .frame{clip-path:inset(0 0 var(--foot))}                 /* the sheet rises from behind the line of stops */
   .js:not(.flat) .panel{height:auto;max-height:calc(100svh - var(--foot) - var(--sky,27svh))}
   .panel>*,.b-perez .navy>*{flex-shrink:0}
   .panel .shot,.b-amarhte .scene,.b-perez .navy{flex:0 1 auto;min-height:0}

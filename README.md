@@ -42,7 +42,7 @@ After changing how a place looks, make its stills again (needs Edge or Chrome in
 
 ```bash
 node ride/build.mjs --out ride/.preview/viaje.html
-node ride/stills.mjs --page ride/.preview/viaje.html
+node ride/stills.mjs
 ```
 
 For the other pages most edits happen in `data/`: add a project to `data/projects.ts` or a role to

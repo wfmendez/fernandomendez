@@ -76,6 +76,7 @@ const markOf=BEATS.map((q,b)=>{let j=b;while(j<END&&BEATS[j].place)j++;return Ma
 const markAt=marks.map(m=>{const q=BEATS.find(q=>'#'+q.id===m.getAttribute('href'));return q?q.at:0});
 const whereEl=$('.line .where'), chapters=[...document.querySelectorAll('.chapter')].map(el=>({el,b:BEATS.findIndex(q=>q.id===el.dataset.before)})).filter(c=>c.b>0);
 
+const WING=.24;                      // the part of a screen a frame stays pinned before its beat holds and after it: it comes and goes without being carried by the scroll (--wing in style.css, in hundredths)
 let V=1, tops=[], pins=[], knots=[], end=1, here=0;
 function measure(){
   V=frames[0].offsetHeight||innerHeight;
@@ -83,7 +84,7 @@ function measure(){
   end=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   knots=[];
   legs.forEach((l,i)=>{
-    const a=i?tops[i]+.04*V:0, b=i===END?Math.max(a+1,end):tops[i]+pins[i]-.05*V;
+    const a=i?tops[i]+WING*V:0, b=i===END?Math.max(a+1,end):tops[i]+pins[i]-WING*V;
     const m=(REACH[i][1]-REACH[i][0])/(b-a);
     knots.push([a,STOPS[i]+REACH[i][0],m],[b,STOPS[i]+REACH[i][1],m]);
   });
@@ -99,40 +100,48 @@ function metres(y){
 }
 const settle=i=>i?mix(knots[i*2][0],knots[i*2+1][0],i===END?1:.45):0;
 
-/* A beat is fully there while it holds. It arrives during the last part of the roll towards it and leaves during the first
-   part of the roll away, so the place name is gone when the project panel stands, and the same backwards.
-   Each frame is told how far it is from being there (--in before, --out after): the stylesheet turns that into its one movement. */
+/* A beat is fully there while it holds. The roll from one beat to the next is one movement in turns, tied to the scroll and the same backwards:
+   first the words that were there go, then (where a chapter opens) its name crosses, then the new ones come. No two are ever there together.
+   A name dissolves and rises; a panel is a solid thing and slides whole, in from its own side of the screen (on a phone up from behind the line), so it is never a ghost.
+   Each frame is told how far it is from being there (--in before, --out after): the stylesheet turns that into its movement. */
+const there=legs.map(()=>0);          // how much of each beat is there now, 0 to 1
+function turns(i){                     // the roll from beat i to the next, in pixels: [the old words are gone, the new ones begin]
+  const b=knots[i*2+1][0], a=knots[i*2+2][0], G=a-b, ch=chapters.some(c=>c.b===i+1);
+  return [b+Math.min(WING*V,(ch?.27:.44)*G), a-Math.min(WING*V,(ch?.27:.52)*G)];
+}
 function paintWords(){
   const y=scrollY, quiet=calm.matches&&!root.classList.contains('flat');
   let best=0, bd=1e9;
   frames.forEach((f,i)=>{const a=knots[i*2][0], b=knots[i*2+1][0], d=y<a?a-y:y>b?y-b:0; if(d<bd){bd=d;best=i}});
   frames.forEach((f,i)=>{
-    const a=knots[i*2][0], b=knots[i*2+1][0], gin=i?a-knots[i*2-1][0]:1, gout=i<END?knots[i*2+2][0]-b:1;
-    const wi=Math.min(.30*V,.62*gin), wo=Math.min(.22*V,.46*gout);
-    const tin=i?smooth((y-(a-wi))/wi):1, tout=i<END?smooth((y-b)/wo):0;
-    const o=quiet?+(i===best):Math.min(tin,1-tout);                 // reduced motion: one beat at a time, changed by a dissolve
-    f.style.opacity=o.toFixed(3); f.style.pointerEvents=o<.4?'none':'';
-    f.style.setProperty('--in',quiet?0:(1-tin).toFixed(3)); f.style.setProperty('--out',quiet?0:tout.toFixed(3));
+    const a=knots[i*2][0], b=knots[i*2+1][0], from=i?turns(i-1)[1]:0, to=i<END?turns(i)[0]:0, solid=BEATS[i].panel&&!quiet;
+    const tin=i?clamp((y-from)/(a-from)):1, tout=i<END?clamp((y-b)/(to-b)):0;
+    const o=quiet?+(i===best):solid?+(tin>0&&tout<1):Math.min(smooth(tin),1-smooth(tout));                 // reduced motion: one beat at a time, changed by a dissolve
+    const off=quiet?0:(1-tin)*(1-tin), gone=quiet?0:tout*tout; there[i]=quiet?o:solid?1-Math.max(off,gone):o;
+    f.style.opacity=o.toFixed(3); f.style.pointerEvents=there[i]<.4?'none':''; f.classList.toggle('on',there[i]>.5);
+    f.style.setProperty('--in',off.toFixed(4)); f.style.setProperty('--out',gone.toFixed(4));
   });
   root.classList.toggle('opening',y<.42*V);
   const m=markOf[best];
   if(best!==here||!marks[m].hasAttribute('aria-current')){
-    here=best; marks.forEach((k,i)=>{i===m?k.setAttribute('aria-current','step'):k.removeAttribute('aria-current');k.classList.toggle('arriving',i===m&&BEATS[best].place)});
-    if(whereEl){const t=k=>marks[m].querySelector(k)?.textContent||'';whereEl.firstElementChild.textContent=t('span');whereEl.lastElementChild.textContent=t('small');whereEl.classList.toggle('arriving',BEATS[best].place)}
+    here=best; const place=BEATS[best].place;
+    marks.forEach((k,i)=>{i===m?k.setAttribute('aria-current','step'):k.removeAttribute('aria-current');k.classList.toggle('arriving',i===m&&place)});
+    if(whereEl){const t=k=>marks[m].querySelector(k)?.textContent||'';whereEl.firstElementChild.textContent=t('span');whereEl.lastElementChild.textContent=t('small');whereEl.classList.toggle('arriving',place)}
     document.querySelectorAll('.line .hop').forEach(h=>h.disabled=here+ +h.dataset.hop<0||here+ +h.dataset.hop>END);
     flatStill();
   }
   const g=metres(y); let k=0; while(k<marks.length-2&&g>markAt[k+1])k++;
   lineFill.style.transform=`scaleX(${clamp((k+(g-markAt[k])/(markAt[k+1]-markAt[k]))/(marks.length-1)).toFixed(4)})`;
-  /* the name of a chapter crosses in the passage that opens it */
-  for(const c of chapters){const a=knots[c.b*2-1][0], b=knots[c.b*2][0], mid=mix(a,b,.5), half=.27*(b-a), t=(y-mid)/half;
-    c.el.style.opacity=quiet?0:smooth(1.25-Math.abs(t)*1.25).toFixed(3); c.el.style.setProperty('--x',clamp(t,-1.2,1.2).toFixed(3))}
+  /* the name of a chapter crosses in the passage that opens it, between the words that left and the ones to come */
+  for(const c of chapters){const [a,b]=turns(c.b-1), t=(y-(a+b)/2)/((b-a)/2);
+    c.el.style.opacity=quiet?0:smooth(1.7-Math.abs(t)*1.7).toFixed(3); c.el.style.setProperty('--x',clamp(t,-1.2,1.2).toFixed(3))}
 }
 /* to the next beat the page scrolls; to a far one it changes at once and the picture covers the leap with fog */
 function goTo(i,focus){
   const flat=root.classList.contains('flat'), far=root.classList.contains('live')&&!calm.matches&&(Math.abs(BEATS[i].i-BEATS[here].i)>1||Math.abs(STOPS[i]-STOPS[here])>150);
   if(far){root.classList.add('jump');clearTimeout(goTo.t);goTo.t=setTimeout(()=>root.classList.remove('jump'),420)}
   scrollTo({top:flat?tops[i]:settle(i),behavior:far||calm.matches?'instant':'smooth'});
+  if(far)paintWords();                                          // the words change with the leap, even while the next place is still being made
   if(focus){const h=legs[i].querySelector('h1,h2,h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}
 }
 document.addEventListener('click',e=>{
@@ -144,7 +153,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('focusin',e=>{
   if(root.classList.contains('flat')||!e.target.matches(':focus-visible'))return;
   const i=frames.findIndex(f=>f.contains(e.target));
-  if(i>=0&&+frames[i].style.opacity<.95&&!/^H/.test(e.target.tagName))goTo(i);
+  if(i>=0&&there[i]<.95&&!/^H/.test(e.target.tagName))goTo(i);
 });
 
 /* Caracas keeps UTC-4 all year */

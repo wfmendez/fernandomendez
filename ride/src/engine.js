@@ -92,7 +92,7 @@ async function viajeStart(){
     let yaw=mix(mix(tr.head(s+14),tr.head(s+34),.5),tr.head(s),smooth((cover-.25)/.6))+(wide?.035:.03);
     const aim=(!wide&&lk.aimNarrow)||lk.aim, reach=(lk.reach||[.75,.32])[wide?0:1];      // on a narrow screen the rails stay in the picture
     if(aim){
-      const d=s<p.arrive?s-p.arrive:s>p.last?s-p.last:0, w=d<0?smooth(1-(-d-10)/38):smooth(1-(d-7)/16);   // held from the first rest of the place to its last
+      const d=s<p.arrive?s-p.arrive:s>p.last?s-p.last:0, w=d<0?smooth(1-(-d-10)/(p.i?Math.min(38,p.arrive-p.in-11):38)):smooth(1-(d-7)/16);   // held from the first rest of the place to its last, and let go before the place changes: there the camera must not jump
       if(w>0){const q=spot(tr,aim[0],aim[1],0,_q), b=Math.atan2(q.x-e.x,-(q.z-e.z)), n=look(p,'side',[.4,.12]);
         let y=b-Math.atan(n*th); y=yaw+reach*clamp((y-yaw)/reach,-1,1); yaw=mix(yaw,y,w)}
     }
@@ -121,7 +121,7 @@ async function viajeStart(){
     if(d.land)yield* K.layLand(p,k);
     if(d.track?.rails!==false)yield* K.layRails(p,k);
     if(d.track?.poles){k.poles(Array.isArray(d.track.poles)?d.track.poles:autoPoles(p));yield}
-    for(const[j,at,way]of[[p.i-1,p.in,-1],[p.i,p.out,1]]){const q=PASSES[j];if(!q?.decor)continue;const r=yield* q.decor(k,at,way,PASSAGES[j]);if(typeof r==='function')p.pass[way<0?0:1]=r;yield}
+    for(const[j,at,way]of[[p.i-1,p.in,-1],[p.i,p.out,1]]){const q=PASSES[j];if(!q?.decor)continue;const r=yield* q.decor(k,at,way,{...PASSAGES[j],...(d.passage?.[way<0?'in':'out']||{})});if(typeof r==='function')p.pass[way<0?0:1]=r;yield}
     if(d.build){const r=d.build(k);p.live=(r&&typeof r.next==='function'?yield* r:r)||null}
   }
   /* a slip in one place must not stop the line: what was built so far is shown, and the console says where it broke */
@@ -129,19 +129,28 @@ async function viajeStart(){
   /* Work on a place is of two kinds. Building (numbers, on the processor) is cut in thin slices and may run at any time.
      Work for the card (reading shaders, taking the numbers in) can hold a frame, so it waits for a moment when nobody can see it:
      the wagon at rest, or deep inside a passage, or a place that is being waited for. */
-  const perf={slow:[]}, note=(what,t)=>{const d=performance.now()-t;if(d>7){perf.slow.push([Math.round(t),what,Math.round(d)]);if(perf.slow.length>80)perf.slow.shift()}};
+  const perf={slow:[],ready:[]}, note=(what,t)=>{const d=performance.now()-t;if(d>7){perf.slow.push([Math.round(t),what,Math.round(d)]);if(perf.slow.length>80)perf.slow.shift()}};
   const enqueue=(p,now)=>{if(!p||p.state===2)return;let j=queue.find(q=>q.p===p);if(!j){p.state=1;j={p,gen:raise(p),step:0};queue.push(j)}if(now){j.now=true;if(queue[0]!==j){queue.splice(queue.indexOf(j),1);queue.unshift(j)}}};
   const need=(i,now)=>enqueue(sites[i],now);
+  /* Shaders are read by the browser in the background, but every one of them takes one of the few hands that also put frames on the screen:
+     all at once stopped the picture for seconds on a first visit. So they go a few at a time, each kind of material once, and for a target like
+     the one they will be drawn into, because the program depends on it. */
+  const HANDS=4;
+  async function read(group){
+    const kinds=new Map();group.traverse(o=>{if(o.isMesh&&!kinds.has(o.material))kinds.set(o.material,o)});
+    const line=[...kinds.values()], hand=async()=>{while(line.length){gl.setRenderTarget(R.w);const done=gl.compileAsync(line.shift(),cam,world);gl.setRenderTarget(null);await done}};
+    await Promise.all(Array.from({length:HANDS},hand));   // for a target like the one they will be drawn into: the program depends on it
+  }
   function work(ms,card){
     const t0=performance.now();
     while(performance.now()-t0<ms){
       const j=queue.find(q=>q.step===0||((card||q.now)&&(q.step===1||q.step===3)));if(!j)return;
       const p=j.p,t=performance.now();
       if(j.step===0){if(advance(p,j.gen))j.step=1;note('build '+p.key,t)}
-      else if(j.step===1){j.step=2;gl.compileAsync(p.sink.group,cam,world).then(()=>{j.step=3;j.list=[];p.sink.group.traverse(o=>{if(o.isMesh)j.list.push(o)})},e=>{console.error(e);j.step=3;j.list=[]});note('shaders '+p.key,t)}
+      else if(j.step===1){j.step=2;read(p.sink.group).then(()=>{j.step=3;j.list=[];p.sink.group.traverse(o=>{if(o.isMesh)j.list.push(o)})},e=>{console.error(e);j.step=3;j.list=[]});note('shaders '+p.key,t)}
       else{const m=j.list.pop();
         if(m){const f=m.frustumCulled;m.frustumCulled=false;warmS.children[0]=m;gl.setRenderTarget(R.w);gl.render(warmS,cam);m.frustumCulled=f;note('card '+p.key,t)}  // numbers go to the card one mesh at a time
-        else{p.state=2;queue.splice(queue.indexOf(j),1)}}
+        else{p.state=2;queue.splice(queue.indexOf(j),1);perf.ready.push([p.key,Math.round(performance.now())])}}
     }
   }
   /* the shaders every place shares are read once, in the first quiet seconds, by raising a tiny place nobody sees */
@@ -262,19 +271,27 @@ async function viajeStart(){
 
   /* the hour of the place, and the passage over it */
   const row={}, _w=v3();
+  /* how long the wagon has stood: seconds since it came to rest at a beat of this place, and which one. It may creep a little there while the beat holds */
+  let stood=0, atBeat=-1;
+  function standing(dt,still){
+    const b=BEATS.findIndex((q,j)=>q.i===cur&&ride>q.at+REACH[j][0]-.5&&ride<q.at+REACH[j][1]+.5);
+    if(b!==atBeat){atBeat=b;stood=0}
+    if(b>=0)stood=still?clock:stood+dt;
+    return b<0?null:BEATS[b].k;                                  // -1 at the place beat, 0, 1, 2 at its projects
+  }
   function air(p,s){
     let k=0,d=0;veil=null;
     for(const[q,e]of[[PASSES[p.i-1],s-p.in],[PASSES[p.i],p.out-s]])if(q){const c=1-smooth((e-q.hold)/(q.span-q.hold));if(c>k){k=c;veil=q;d=e}}
     if(force>k){k=force;veil=leap?.pass||veil}
     cover=k;gradeAt(p.tab,s,row);
-    if(k>0)gradeMix(row,veil.grade,smooth((k-.3)/.62),row);
+    if(k>0)gradeMix(row,veil.grade,smooth((k-(veil.lift??.3))/(.92-(veil.lift??.3))),row);
     const set=(u,key)=>U[u].value.set(...row[key]),az=row.az+p.tr.head(p.stop),e=row.elev;
     set('uZen','zen');set('uMid','mid');set('uHor','hor');set('uGlow','glow');set('uSunCol','sun');set('uAmb','amb');set('uBounce','bounce');set('uBrine','brine');set('uFloor','floor');set('uCloud','cloud');
     U.uSun.value.set(Math.sin(az)*Math.cos(e),Math.sin(e),-Math.cos(az)*Math.cos(e));
     U.uStar.value=row.stars;U.uHaze.value=row.haze;U.uMist.value=row.mist;U.uNight.value=row.night;U.uCl.value=row.clouds;U.uBase.value=row.base;expo=row.exp;film.uniforms.uSat.value=row.sat;film.uniforms.uVig.value=row.vig;
     U.uCrust.value=(p.def.water?.salt?1:0)*(1-smooth(k*1.4));
     U.uVeilK.value=k;
-    if(k>0){U.uVeil.value=veil.dens*Math.exp(-6.5*(1-k))*smooth(k/.12);U.uVeil0.value=mix(16,veil.near,smooth(k*1.25));U.uVeilS.value=veil.streak;U.uVeilA.value=p.tr.head(s);U.uVeilY.value=p.tr.rail(s);
+    if(k>0){U.uVeil.value=veil.dens*Math.exp(-(veil.fall??6.5)*(1-k))*smooth(k/.12);U.uVeil0.value=mix(16,veil.near,smooth(k*1.25));U.uVeilS.value=veil.streak;U.uVeilA.value=p.tr.head(s);U.uVeilY.value=p.tr.rail(s);
       U.uVeilC.value.set(...veil.air);U.uVeilW.value.set(...veil.warm).multiplyScalar(smooth(k*1.5));U.uVeilF.value.set(...veil.ground)}
     return d;
   }
@@ -282,7 +299,7 @@ async function viajeStart(){
     const p=sites[cur],s=p.local(ride),tr=p.tr;
     air(p,s);U.uT.value=clock;U.uS.value=s;U.uRush.value=rush;
     frameCam(p,s,clock,still);
-    spot(tr,s,0,tr.rail(s),wagon.position);wagon.rotation.set(Math.atan(tr.slope(s)),-tr.head(s+1.8),still?0:Math.sin(clock*6.1)*.0025*rush);
+    spot(tr,s,0,tr.rail(s),wagon.position);wagon.rotation.set(Math.atan(shared(p,s,q=>q.tr.slope(q.local(ride)))),-tr.head(s+1.8),still?0:Math.sin(clock*6.1)*.0025*rush);
     lan.rotation.set(swing*.5,0,swing);wagon.updateMatrixWorld(true);
     _w.set(0,-.28,0).applyMatrix4(lan.matrixWorld);lg.attributes.aC.setXYZ(0,_w.x,_w.y,_w.z);lg.attributes.aC.needsUpdate=true;
     const fl=still?1:.94+.06*Math.sin(clock*11)*Math.sin(clock*7.3);
@@ -291,7 +308,8 @@ async function viajeStart(){
     for(let i=0;i<5;i++){const l=near[i]?.[1];if(l){U.uLP.value[i+1].copy(l.p);U.uLC.value[i+1].copy(l.c).multiplyScalar(.3+.7*U.uNight.value)}else U.uLC.value[i+1].set(0,0,0)}
     shield();
     water.position.set(cam.position.x,level,cam.position.z);
-    try{p.live?.update?.(dt,clock,{s,v:speed,rush,cover,still,night:U.uNight.value})}catch(e){console.error('place "'+p.key+'" update:',e);p.live=null}
+    const rest=standing(dt,still);
+    try{p.live?.update?.(dt,clock,{s,v:speed,rush,cover,still,night:U.uNight.value,rest,stood:rest===null?0:stood})}catch(e){console.error('place "'+p.key+'" update:',e);p.live=null}
     p.pass[0]?.(s-p.in);p.pass[1]?.(p.out-s);
     if(p.sink.live)K.freshGlows(p.sink);
     if(water.visible)frameMirror();
@@ -361,6 +379,10 @@ async function viajeStart(){
     async freeze(key,s,clk=11,plain=false){halt();frozen=()=>{};const i=typeof key==='number'?key:sites.findIndex(p=>p.key===key);await ensure(i);const p=sites[i];if(cur!==i)show(i);
       const b=beatAt(i,s);if(b>=0){scrollTo({top:settle(b),behavior:'instant'});paintWords()}                    // the words of the beat that rests there come with it
       frozen=()=>{if(cur!==i)show(i);ride=p.at+((s??p.rests[0])-p.stop);rush=0;swing=0;speed=0;force=0;leap=null;clock=clk;bare=plain;stage(0,true);draw()};root.classList.add('live');root.classList.remove('between');root.classList.toggle('bare',plain);frozen();return this.stats()},
+    /* at(y): the metre of the line that a scroll position stands for. scrub(y, clock): the exact frame of one scroll position, words and all */
+    at:y=>metres(y),
+    async scrub(y,clk=11){halt();frozen=()=>{};const g=metres(y),i=stationAt(g);await ensure(i);scrollTo({top:y,behavior:'instant'});paintWords();
+      frozen=()=>{if(cur!==i)show(i);ride=g;rush=0;swing=0;speed=0;force=0;leap=null;clock=clk;bare=false;stage(0,true);draw()};root.classList.add('live');root.classList.remove('between','bare');frozen();return this.stats()},
     perf,
     stats(){const p=sites[cur];let tris=0,meshes=0;p.sink.group.traverse(o=>{if(o.isMesh){meshes++;tris+=o.userData.tris||0}});return{place:p.key,s:+p.local(ride).toFixed(2),tris:Math.round(tris),meshes,drawn:seen_,textures:gl.info.memory.textures,level:q,quality:{density:+gl.getPixelRatio().toFixed(2),samples:LEVEL[q][1],shadows:U.uShK.value>0?(LEVEL[q][2]>2?2048:1024):0,cascades:U.uShK.value>0?(LEVEL[q][2]>1?2:1):0,creases:!!LEVEL[q][3]},card,cover:+cover.toFixed(3)}},
     /* quality(n): hold the picture at one step of the list of qualities (0 the finest … 6), to see what a slower machine sees; quality() says the step it is at */
