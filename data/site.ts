@@ -1,9 +1,9 @@
 export const SITE_URL = 'https://www.fernandomendez.online';
 export const SITE_NAME = 'Fernando Mendez';
 export const SITE_TITLE = 'Fernando Mendez — AI Product Engineer';
-export const OG_IMAGE = `${SITE_URL}/assets/og-image.png`;
+export const OG_IMAGE = `${SITE_URL}/assets/og-ride.jpg`;
 // A page that sets its own openGraph replaces the layout's, image included.
-export const OG_IMAGES = [{ url: OG_IMAGE, width: 1200, height: 630, type: 'image/png', alt: SITE_TITLE }];
+export const OG_IMAGES = [{ url: OG_IMAGE, width: 1200, height: 630, type: 'image/jpeg', alt: 'Fernando Mendez, AI product engineer in Caracas, Venezuela: a railway crossing a pink lake at sunset' }];
 
 export const EMAIL = 'wuillian.f.mendez@gmail.com';
 export const PHONE_DISPLAY = '+58 414 489 6306';

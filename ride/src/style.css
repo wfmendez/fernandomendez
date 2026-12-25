@@ -366,7 +366,7 @@ h2,.words h3{font-size:clamp(32px,2.9vw,46px);margin-bottom:.38em}
   .b-sce{padding:1.1em 1.1em;gap:.6em}
   .b-sce .what strong{font-size:1.2em}
   .b-sce .v,.b-sce .facts li{padding:.4em .8em}
-  .b-sce .shot{flex-basis:10svh}
+  .b-sce .shot{display:none}   /* a strip of a sign-in form says nothing: the office gets the room */
   .b-sce .go{min-height:44px}
 
   .b-amarhte{padding:1.1em 1.2em 1.2em}

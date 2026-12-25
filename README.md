@@ -74,9 +74,8 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`
 
 ## 🖼️ Social image
 
-`public/assets/og-image.png` (1200×630) is generated from `og-image.svg`. If you edit the SVG,
-re-export it:
-`npx sharp-cli -i public/assets/og-image.svg -o public/assets/og-image.png resize 1200 630`.
+`public/assets/og-ride.jpg` (1200×630) is a picture of the first screen of the ride. Files in
+`/assets` are cached for a year, so give a new picture a new name and change it in `data/site.ts`.
 Verify the share preview with [opengraph.xyz](https://www.opengraph.xyz) after deploying.
 
 ---

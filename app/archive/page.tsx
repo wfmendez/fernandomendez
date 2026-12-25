@@ -6,7 +6,7 @@ import Logo from '@/components/Logo';
 import { ArrowIcon, ExternalIcon, GitHubIcon } from '@/components/icons';
 import { archiveProjects } from '@/data/projects';
 import { history } from '@/data/experience';
-import { SITE_NAME, SITE_URL, websiteRef } from '@/data/site';
+import { SITE_NAME, SITE_URL, websiteRef, OG_IMAGES } from '@/data/site';
 import './archive.css';
 
 const title = 'Project & Experience Archive — Fernando Mendez';
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: '/archive',
-    images: [{ url: '/assets/og-image.png', width: 1200, height: 630, alt: title }],
+    images: OG_IMAGES,
   },
   twitter: { card: 'summary_large_image', title, description },
 };
