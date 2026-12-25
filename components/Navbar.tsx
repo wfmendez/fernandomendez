@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import Logo from './Logo';
 import type { NavItem } from '@/data/site';
+import { isHome } from '@/lib/home';
 import { noSubscribe, openPalette, platformMod } from '@/lib/palette';
 
-// In-page anchors stay plain <a> so the smooth-scroll handler owns them;
-// everything else goes through the Next.js router.
+// In-page anchors stay plain <a> so the smooth-scroll handler owns them, and
+// so do links to the home page, which is outside the Next.js router.
 function NavLink(props: { href: string; className?: string; children: ReactNode; onClick?: () => void; 'data-text'?: string }) {
   const { href, ...rest } = props;
-  return href.startsWith('#') ? <a href={href} {...rest} /> : <Link href={href} {...rest} />;
+  return href.startsWith('#') || isHome(href) ? <a href={href} {...rest} /> : <Link href={href} {...rest} />;
 }
 
 type Props = {
@@ -55,7 +56,7 @@ export default function Navbar({ items, ctaHref, logoHref }: Props) {
     <>
       <nav id="navbar" className={scrolled ? 'scrolled' : undefined}>
         {logoHref ? (
-          <Link href={logoHref} className="nav-logo" aria-label="Fernando Mendez — Home">{logo}</Link>
+          <a href={logoHref} className="nav-logo" aria-label="Fernando Mendez — Home">{logo}</a>
         ) : (
           <div className="nav-logo">{logo}</div>
         )}

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Logo from '@/components/Logo';
@@ -57,10 +56,10 @@ export default function ArchivePage() {
       />
 
       <header className="archive-header">
-        <Link href="/" className="back-link">
+        <a href="/" className="back-link">
           <ArrowIcon />
           <span>Back to Home</span>
-        </Link>
+        </a>
         <div className="nav-logo">
           <Logo size={36} />
         </div>

@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import type { Command } from '@/data/commands';
+import { isHome } from '@/lib/home';
 import { OPEN_PALETTE, noSubscribe, platformMod } from '@/lib/palette';
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -111,7 +112,8 @@ export default function CommandPalette({ commands }: { commands: Command[] }) {
       hide();
     } else {
       setOpenOn(null);
-      router.push(c.href);
+      if (isHome(c.href)) window.location.assign(c.href);
+      else router.push(c.href);
     }
   };
 

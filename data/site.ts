@@ -12,10 +12,6 @@ export const GITHUB_URL = 'https://github.com/wfmendez';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/wf-mendez/';
 export const CV_URL = '/Fernando_Mendez_CV.pdf';
 
-// Get a free key at https://web3forms.com. Until it is set, the contact form
-// falls back to opening the visitor's email app.
-export const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
-
 export const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',

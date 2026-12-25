@@ -333,7 +333,7 @@ if (!looksLikeEnglish(text)) {
     tagline: 'Más allá del límite.',
     intro:
       'An online shop for a sportswear brand from Maracay, Venezuela. Customers browse the KA ELITE collection, pick colour and size, get a wholesale discount from six pieces, and send the order over WhatsApp with a PDF receipt. Payment is arranged in the chat.',
-    url: 'https://kenhion-allen.vercel.app',
+    url: 'https://kenhionallen.com',
     updated: '2026-10-02',
     links: [{ href: 'https://github.com/wfmendez/kenhion-allen', label: 'Source on GitHub' }],
     cover: {

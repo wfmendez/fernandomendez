@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import CurrentYear from './CurrentYear';
 import Logo from './Logo';
 import { GITHUB_URL } from '@/data/site';
@@ -29,7 +28,7 @@ export default function Footer({ brandHref, topHref }: Props) {
       <div className="container">
         <div className="footer-inner">
           {brandHref ? (
-            <Link href={brandHref} className="footer-brand">{brand}</Link>
+            <a href={brandHref} className="footer-brand">{brand}</a>
           ) : (
             <div className="footer-brand">{brand}</div>
           )}

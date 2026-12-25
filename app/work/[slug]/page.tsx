@@ -28,7 +28,7 @@ const kindLabel: Record<LogKind, string> = {
 };
 
 const navItems: NavItem[] = [
-  { href: '/#projects', label: 'Work' },
+  { href: '/#collab-map', label: 'Work' },
   { href: '/about', label: 'About' },
   { href: '/archive', label: 'Archive' },
   { href: '/#contact', label: 'Contact' },
@@ -92,10 +92,10 @@ export default async function CaseStudyPage({ params }: Params) {
       <main className="case">
         <header className="case-hero container">
           <div className="case-hero-text">
-            <Link href="/#projects" className="back-link">
+            <a href="/#collab-map" className="back-link">
               <ArrowIcon />
               <span>All work</span>
-            </Link>
+            </a>
             <span className="section-label">{study.eyebrow}</span>
             <h1 className="case-title">{study.name}</h1>
             <p className="case-tagline">&ldquo;{study.tagline}&rdquo;</p>
@@ -197,13 +197,13 @@ export default async function CaseStudyPage({ params }: Params) {
             )}
 
             <div className="case-end">
-              <Link href="/#projects" className="btn btn-ghost">
+              <Link href="/archive" className="btn btn-ghost">
                 <span>Back to all work</span>
               </Link>
-              <Link href="/#contact" className="btn btn-primary">
+              <a href="/#contact" className="btn btn-primary">
                 <span>Start a project</span>
                 <ArrowIcon />
-              </Link>
+              </a>
             </div>
           </div>
         </section>
