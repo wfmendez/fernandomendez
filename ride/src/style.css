@@ -17,10 +17,21 @@ img,svg{max-width:100%}
 /* The picture */
 #stage{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:#33474a}
 #stage canvas,.still{position:absolute;inset:0;width:100%;height:100%;display:block}
-.still{background-size:cover;background-position:62% 50%;transition:opacity 1.6s ease}
+.still{object-fit:cover;background-size:cover;background-position:62% 50%;transition:opacity 1.6s ease}
 #stage canvas{opacity:0;transition:opacity 1.6s ease;touch-action:pan-y}
 .live #stage canvas{opacity:1}
 .live .still{opacity:0;transition:opacity .3s 1.7s}
+/* the still of a place whose scene is not ready: one still dissolves into the next, and the scene into the still */
+.still.come{animation:come .5s ease both}
+@keyframes come{from{opacity:0}}
+.live.await .still{opacity:1;transition:none}
+.live.await #stage canvas{opacity:0;transition:opacity .5s ease}
+.live:not(.await) #stage canvas{transition-duration:.9s}
+/* one gesture of the finger, one beat (the marks are set by ride.js, where each beat rests) */
+.snaps{position:absolute;top:0;left:0;width:1px;height:0;pointer-events:none}
+.snaps i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+@media (hover:none) and (pointer:coarse){html.js:not(.flat){scroll-snap-type:y mandatory;overscroll-behavior-y:none}}
+.flat .snaps,html:not(.js) .snaps{display:none}
 /* the picture keeps its own shade where words always stand: the two top corners (the name and the menu) and the foot (the line of stops).
    It lies on the picture, under the panels, so a panel is never dimmed by it */
 #stage::before,#stage::after{content:"";position:absolute;z-index:1;left:0;right:0;pointer-events:none}
@@ -45,20 +56,20 @@ main{position:relative;z-index:2;overflow-x:clip}
 
 /* ---------- The beats ----------
    Without the ride (no script, or no WebGL) every beat is an ordinary section. With it, a beat holds for --hold hundredths of
-   a screen of scroll, and --lead hundredths lie between the beat before and this one: a place holds for about half a screen,
-   a project for a little less than one, and the short roll from a place to its project carries the change from the name to the panel.
-   A frame is pinned --wing hundredths longer at both ends (WING in ride.js), so that it is not carried by the scroll while it comes and goes. */
-.leg{--hold:46;--lead:74;--wing:24;position:relative}
-.leg.project{--hold:84;--lead:40}
-.leg.project:not([data-rest="0"]){--lead:42}
-#miami,#andes,#caracas{--lead:84}                 /* here the name of a chapter crosses too */
+   a screen of scroll, and --lead hundredths lie between the beat before and this one. These are distances for the hand only, and short ones:
+   how long a roll takes is a matter of the pace in ride.js. --wing hundredths more at both ends are room for the marks (WING in ride.js). */
+.leg{--hold:34;--lead:56;--wing:24;position:relative}
+.leg.project{--hold:50;--lead:34}
+#miami,#andes,#caracas{--lead:62}                 /* here the name of a chapter crosses too */
+@media (hover:none) and (pointer:coarse){.leg{--hold:10;--lead:36}.leg.project{--hold:12;--lead:30}#miami,#andes,#caracas{--lead:38}}   /* one short swipe is enough: the pace is not the finger's */
 .frame{position:relative;min-height:100vh;min-height:100svh;padding:0 var(--edge);display:flex;flex-direction:column;justify-content:flex-start}
 .place .frame{min-height:72vh}
 .js:not(.flat) .leg{--h:calc(100 + 2*var(--wing));height:calc((var(--h) + var(--hold))*1vh);height:calc((var(--h) + var(--hold))*1svh);margin-top:calc((var(--lead) - var(--h))*1vh);margin-top:calc((var(--lead) - var(--h))*1svh);pointer-events:none}   /* a section lies over the one before it: only its frame can be touched, and only while it is there */
 .js:not(.flat) .leg{scroll-margin-top:calc((var(--wing) + .45*var(--hold))*-1svh)}   /* a link from another page stops where the beat holds, as settle() in ride.js */
 .js:not(.flat) #top{height:144vh;height:144svh;margin-top:0}
 .js:not(.flat) #contact{height:135vh;height:135svh}
-.js:not(.flat) .frame{position:sticky;top:0;height:100vh;height:100svh;min-height:0;will-change:opacity;pointer-events:auto}
+@media (hover:none) and (pointer:coarse){.js:not(.flat) #top{height:130vh;height:130svh}.js:not(.flat) #contact{height:128vh;height:128svh}}
+.js:not(.flat) .frame{position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;min-height:0;overflow:hidden;overflow:clip;pointer-events:auto}   /* it stands still: only its words move, at the pace of the ride */
 /* a leap from the menu, and reduced motion: the old words dissolve first, then the new ones */
 .jump .frame,.cut .frame{transition:opacity .16s ease}
 .jump .frame.on,.cut .frame.on{transition:opacity .22s ease .16s}
@@ -469,4 +480,5 @@ html.js:not(.flat) .words::before,html.js:not(.flat) .hint::before{content:none!
 @media (prefers-reduced-motion:reduce){.still,#stage canvas{transition:none}.panel,.words,.js:not(.flat) .chapter{transform:none}.js:not(.flat) .chapter{transform:translate3d(0,-50%,0)}.panel *{transition:none!important}}
 
 /* A screen too low for a panel (a phone held sideways, a page zoomed in): the panel scrolls in itself */
-@media (max-height:620px){.js:not(.flat) .panel{overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin}}
+@media (max-height:620px){.js:not(.flat) .panel{overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin}
+  .js:not(.flat) .b-amarhte .scene{flex:none;display:block}.js:not(.flat) .b-amarhte .scene .shot{display:none}.js:not(.flat) .b-amarhte .facts{display:flex;gap:.6em}.js:not(.flat) .b-amarhte .facts li{position:static;flex:1}}

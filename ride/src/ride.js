@@ -77,17 +77,19 @@ const markAt=marks.map(m=>{const q=BEATS.find(q=>'#'+q.id===m.getAttribute('href
 const whereEl=$('.line .where'), chapters=[...document.querySelectorAll('.chapter')].map(el=>({el,b:BEATS.findIndex(q=>q.id===el.dataset.before)})).filter(c=>c.b>0);
 
 const WING=.24;                      // the part of a screen a frame stays pinned before its beat holds and after it: it comes and goes without being carried by the scroll (--wing in style.css, in hundredths)
-let V=1, tops=[], pins=[], knots=[], end=1, here=0;
+let V=1, beat=1, tops=[], pins=[], knots=[], end=1, here=0;
 function measure(){
   V=frames[0].offsetHeight||innerHeight;
   tops=legs.map(l=>l.offsetTop); pins=legs.map(l=>Math.max(1,l.offsetHeight-V));
   end=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-  knots=[];
+  knots=[];painted.length=0;
   legs.forEach((l,i)=>{
     const a=i?tops[i]+WING*V:0, b=i===END?Math.max(a+1,end):tops[i]+pins[i]-WING*V;
     const m=(REACH[i][1]-REACH[i][0])/(b-a);
     knots.push([a,STOPS[i]+REACH[i][0],m],[b,STOPS[i]+REACH[i][1],m]);
   });
+  beat=(settle(END)-settle(0))/END;                             // the usual distance between two beats
+  [...snaps.children].forEach((s,i)=>s.style.top=Math.round(settle(i))+'px');
 }
 function metres(y){
   y=clamp(y,0,end);
@@ -100,6 +102,60 @@ function metres(y){
 }
 const settle=i=>i?mix(knots[i*2][0],knots[i*2+1][0],i===END?1:.45):0;
 
+/* ---------- The pace ----------
+   A finger or a wheel can throw the page any distance at once. What is seen does not follow it like that: words and wagon share one position of
+   their own, Y, which goes after the scroll with a soft start and a soft end and never rolls faster than PACE metres a second (faster only for
+   somebody who is more than a beat ahead). So the words are never there before the picture, and a passage always takes its time.
+   And the page never rests between two beats: on a touch screen the browser itself stops at each one (the marks of .snap, in style.css);
+   with a wheel or keys, a page left on the way to a beat goes on to it. */
+const PACE=58, GRIP=4.4, snaps=document.createElement('div');snaps.className='snaps';snaps.setAttribute('aria-hidden','true');legs.forEach(()=>snaps.append(document.createElement('i')));document.body.append(snaps);
+let Y=scrollY, yv=0, heading=1, driven=false;            // driven: the engine's own loop calls follow()
+const direct=()=>calm.matches||root.classList.contains('flat');
+function follow(dt){
+  const to=clamp(scrollY,0,end), d=to-Y;
+  if(direct()||Math.abs(d)>2.7*beat){if(!direct())dissolve();Y=to;yv=0;paintWords();return}
+  if(Math.abs(d)<.5&&Math.abs(yv)<4){if(Y!==to){Y=to;yv=0;paintWords()}return}
+  const e=.01*V, n=Math.max(1,Math.ceil(dt*70)), h=dt/n;                 // a slow machine takes fewer pictures of the roll, not more time for it
+  for(let i=0;i<n;i++){
+    const d=to-Y, roll=(metres(Y+e)-metres(Y-e))/(2*e), most=Math.min(.6*beat,PACE/Math.max(1e-4,roll))*Math.max(1,Math.abs(d)/(1.25*beat));
+    yv=clamp(yv+(GRIP*GRIP*d-2*GRIP*yv)*h,-most,most);
+    const step=yv*h; if(Math.abs(step)>=Math.abs(d)&&step*d>=0){Y=to;yv=0;break} Y+=step;
+  }
+  paintWords();
+}
+/* before the engine runs (or while it stands still) the words keep the same pace by themselves */
+let walk=0,was=0;
+function stroll(t){walk=0;if(driven)return;follow(Math.min(.15,(t-was)/1000));was=t;waitFor();if(Math.abs(scrollY-Y)>.5||yv)walk=requestAnimationFrame(stroll)}
+function dissolve(){root.classList.add('jump');clearTimeout(dissolve.t);dissolve.t=setTimeout(()=>root.classList.remove('jump'),420)}
+let resting=0,touch=false,lastY=scrollY;
+function rest(){
+  if(touch||direct())return;
+  const y=scrollY;for(let i=0;i<END;i++){const b=knots[i*2+1][0],a=knots[i*2+2][0];if(y>b+1&&y<a-1){scrollTo({top:settle(heading>0?i+1:i),behavior:'instant'});return}}
+}
+function onScroll(){
+  if(scrollY!==lastY)heading=Math.sign(scrollY-lastY);lastY=scrollY;
+  if(direct())follow(0);else if(!driven&&!walk){was=performance.now();walk=requestAnimationFrame(stroll)}
+  clearTimeout(resting);resting=setTimeout(rest,240);
+}
+addEventListener('touchstart',()=>touch=true,{passive:true});for(const n of['touchend','touchcancel'])addEventListener(n,()=>{touch=false;clearTimeout(resting);resting=setTimeout(rest,320)},{passive:true});
+
+/* ---------- The picture of a beat, while its place is not ready ----------
+   A place takes some seconds to be made on a first visit. Until then its still stands there, under the words, and the scene dissolves in over it. */
+const STILLS=window.STILLS||{}, tall=()=>innerWidth<innerHeight*.95, stillOf=q=>(tall()&&STILLS['m-'+q.id])||STILLS[q.id];
+const pictures={}, picture=q=>{const u=stillOf(q);if(!u)return null;let p=pictures[u];if(!p){p=pictures[u]={u,ok:false,im:new Image};p.im.alt='';p.im.className='still';p.im.src=u;p.im.decode().then(()=>p.ok=true,()=>{})}return p};       // decoded before it is laid down, so that it is there at once
+let layer=$('#still'),shownPic=null;
+function lay(q){                                          // true once the picture of this beat stands there
+  const p=picture(q);if(!p||!p.ok)return false;if(shownPic===p.u)return true;
+  const el=p.im, old=layer;el.classList.remove('come');
+  const side=q.place||p.u===STILLS['m-'+q.id]?0:(view(q.st,q.at).side??[0])[0];el.style.objectPosition=(q.b?50+side*75:62)+'% 50%';
+  old.after(el);layer=el;shownPic=p.u;const gone=()=>{if(layer!==old)old.remove()};
+  if(root.classList.contains('live')&&!root.classList.contains('await'))gone();                  // the scene still covers it: nothing to dissolve
+  else{void el.offsetWidth;el.classList.add('come');el.addEventListener('animationend',gone,{once:true})}
+  return true;
+}
+const beatIn=i=>BEATS[here].i===i?BEATS[here]:heading>0?BEATS.find(q=>q.i===i):BEATS.filter(q=>q.i===i).pop();
+function waitFor(){if(!root.classList.contains('live')&&!direct()&&(here||shownPic))lay(BEATS[here])}   // the engine itself is still loading
+
 /* A beat is fully there while it holds. The roll from one beat to the next is one movement in turns, tied to the scroll and the same backwards:
    first the words that were there go, then (where a chapter opens) its name crosses, then the new ones come. No two are ever there together.
    A name dissolves and rises; a panel is a solid thing and slides whole, in from its own side of the screen (on a phone up from behind the line), so it is never a ghost.
@@ -109,8 +165,9 @@ function turns(i){                     // the roll from beat i to the next, in p
   const b=knots[i*2+1][0], a=knots[i*2+2][0], G=a-b, ch=chapters.some(c=>c.b===i+1);
   return [b+Math.min(WING*V,(ch?.27:.44)*G), a-Math.min(WING*V,(ch?.27:.52)*G)];
 }
+const painted=[];
 function paintWords(){
-  const y=scrollY, quiet=calm.matches&&!root.classList.contains('flat');
+  const y=Y, quiet=calm.matches&&!root.classList.contains('flat');
   let best=0, bd=1e9;
   frames.forEach((f,i)=>{const a=knots[i*2][0], b=knots[i*2+1][0], d=y<a?a-y:y>b?y-b:0; if(d<bd){bd=d;best=i}});
   frames.forEach((f,i)=>{
@@ -118,7 +175,8 @@ function paintWords(){
     const tin=i?clamp((y-from)/(a-from)):1, tout=i<END?clamp((y-b)/(to-b)):0;
     const o=quiet?+(i===best):solid?+(tin>0&&tout<1):Math.min(smooth(tin),1-smooth(tout));                 // reduced motion: one beat at a time, changed by a dissolve
     const off=quiet?0:(1-tin)*(1-tin), gone=quiet?0:tout*tout; there[i]=quiet?o:solid?1-Math.max(off,gone):o;
-    f.style.opacity=o.toFixed(3); f.style.pointerEvents=there[i]<.4?'none':''; f.classList.toggle('on',there[i]>.5);
+    const now=o.toFixed(3)+off.toFixed(4)+gone.toFixed(4)+quiet; if(painted[i]===now)return; painted[i]=now;       // most frames are not there and stay as they are
+    f.style.opacity=o.toFixed(3); f.style.willChange=o>0&&!quiet?'opacity':''; f.style.pointerEvents=there[i]<.4?'none':''; f.classList.toggle('on',there[i]>.5);
     f.style.setProperty('--in',off.toFixed(4)); f.style.setProperty('--out',gone.toFixed(4));
   });
   root.classList.toggle('opening',y<.42*V);
@@ -136,12 +194,12 @@ function paintWords(){
   for(const c of chapters){const [a,b]=turns(c.b-1), t=(y-(a+b)/2)/((b-a)/2);
     c.el.style.opacity=quiet?0:smooth(1.7-Math.abs(t)*1.7).toFixed(3); c.el.style.setProperty('--x',clamp(t,-1.2,1.2).toFixed(3))}
 }
-/* to the next beat the page scrolls; to a far one it changes at once and the picture covers the leap with fog */
+/* the page goes there at once and the picture follows at its pace; to a far beat the words change at once too, and the picture covers the leap with fog */
 function goTo(i,focus){
   const flat=root.classList.contains('flat'), far=root.classList.contains('live')&&!calm.matches&&(Math.abs(BEATS[i].i-BEATS[here].i)>1||Math.abs(STOPS[i]-STOPS[here])>150);
-  if(far){root.classList.add('jump');clearTimeout(goTo.t);goTo.t=setTimeout(()=>root.classList.remove('jump'),420)}
-  scrollTo({top:flat?tops[i]:settle(i),behavior:far||calm.matches?'instant':'smooth'});
-  if(far)paintWords();                                          // the words change with the leap, even while the next place is still being made
+  heading=Math.sign(i-here)||heading; if(far)dissolve();
+  scrollTo({top:flat?tops[i]:settle(i),behavior:flat&&!calm.matches?'smooth':'instant'});
+  if(far){Y=clamp(scrollY,0,end);yv=0;paintWords()}             // the words change with the leap, even while the next place is still being made
   if(focus){const h=legs[i].querySelector('h1,h2,h3');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}
 }
 document.addEventListener('click',e=>{
@@ -153,7 +211,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('focusin',e=>{
   if(root.classList.contains('flat')||!e.target.matches(':focus-visible'))return;
   const i=frames.findIndex(f=>f.contains(e.target));
-  if(i>=0&&there[i]<.95&&!/^H/.test(e.target.tagName))goTo(i);
+  if(i>=0&&i!==here&&!/^H/.test(e.target.tagName))goTo(i);
 });
 
 /* Caracas keeps UTC-4 all year */
@@ -171,14 +229,13 @@ $('#copy').addEventListener('click',async()=>{
 });
 
 /* Without WebGL every beat is an ordinary section over one still of its rest (made by stills.mjs, kept by the id of its section) */
-const STILLS=window.STILLS||{};
 let shown=-1;
 function flatStill(){
   if(!root.classList.contains('flat'))return;
   let k=here; while(k>0&&!STILLS[BEATS[k].id])k--; if(k===shown||!STILLS[BEATS[k].id])return;
-  shown=k; const q=BEATS[k], s=$('#still').style, side=q.place?0:(view(q.st,q.at).side??[0])[0]; s.backgroundImage=`url(${STILLS[q.id]})`; s.backgroundPosition=(k?50+side*75:62)+'% 50%';
+  shown=k; const q=BEATS[k], s=layer.style, u=stillOf(q), side=q.place||u===STILLS['m-'+q.id]?0:(view(q.st,q.at).side??[0])[0]; s.backgroundImage=`url(${u})`; s.backgroundPosition=(k?50+side*75:62)+'% 50%';
 }
-function goFlat(){root.classList.remove('live','cut','jump');root.classList.add('flat');measure();paintWords();flatStill()}
+function goFlat(){driven=false;if(!layer.id){const d=document.createElement('div');d.className='still';d.id='still';layer.replaceWith(d);layer=d}root.classList.remove('live','cut','jump','await');root.classList.add('flat');measure();paintWords();flatStill()}
 
 measure();
 if(PREVIEW){try{history.scrollRestoration='manual'}catch{}scrollTo(0,settle(Math.max(0,beatAt(Math.max(0,LINE.indexOf(PREVIEW))))))}   // a preview opens at its own stop
@@ -186,10 +243,11 @@ if(PREVIEW){try{history.scrollRestoration='manual'}catch{}scrollTo(0,settle(Math
    The home before this one had other names for two of them. */
 const NAMED={projects:'miami',hero:'top'}, asked=()=>legs.findIndex(l=>l.id===NAMED[location.hash.slice(1)]);
 if(!PREVIEW&&asked()>=0)scrollTo({top:settle(asked()),behavior:'instant'});
-paintWords();
-addEventListener('scroll',paintWords,{passive:true});
-calm.addEventListener('change',paintWords);
+Y=clamp(scrollY,0,end);paintWords();
+addEventListener('scroll',onScroll,{passive:true});
+calm.addEventListener('change',()=>{Y=clamp(scrollY,0,end);yv=0;paintWords()});
+/* a page of another size keeps its beat, not its number of pixels: a phone that is turned stays where it was */
 let lastW=innerWidth;
-addEventListener('resize',()=>{if(innerWidth!==lastW||innerWidth>767){lastW=innerWidth;measure();paintWords()}});
+addEventListener('resize',()=>{if(innerWidth!==lastW||innerWidth>767){const i=here;lastW=innerWidth;measure();if(!root.classList.contains('flat'))scrollTo({top:settle(i),behavior:'instant'});Y=clamp(scrollY,0,end);yv=0;paintWords()}});
 document.fonts?.ready.then(()=>{measure();paintWords()});
 document.fonts?.addEventListener?.('loadingdone',()=>{measure();paintWords()});   // the brands' faces come later

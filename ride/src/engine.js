@@ -135,7 +135,7 @@ async function viajeStart(){
   /* Shaders are read by the browser in the background, but every one of them takes one of the few hands that also put frames on the screen:
      all at once stopped the picture for seconds on a first visit. So they go a few at a time, each kind of material once, and for a target like
      the one they will be drawn into, because the program depends on it. */
-  const HANDS=4;
+  const HANDS=2;                                                   // the stills stand in meanwhile, so a smooth picture matters more than a quick scene
   async function read(group){
     const kinds=new Map();group.traverse(o=>{if(o.isMesh&&!kinds.has(o.material))kinds.set(o.material,o)});
     const line=[...kinds.values()], hand=async()=>{while(line.length){gl.setRenderTarget(R.w);const done=gl.compileAsync(line.shift(),cam,world);gl.setRenderTarget(null);await done}};
@@ -315,24 +315,36 @@ async function viajeStart(){
     if(water.visible)frameMirror();
   }
 
-  let raf=0,prev=0,slow=0,count=0,age=0,bad=0,idle=0,seen=true;
-  /* the wagon follows the scroll, but never rides into a place that is not ready: it waits inside the passage */
+  let hush=0,raf=0,prev=0,slow=0,count=0,age=0,bad=0,idle=0,seen=true;
+  /* the wagon rolls with the words (follow, in ride.js). It never rides into a place that is not ready: it waits inside the passage, and the still
+     of that place stands in for it until the scene can take over */
+  let close=false, waiting=0;                                       // close: the first roll up to the lake is over; waiting: seconds without a scene to show
   function chase(want,dt){
-    const k=1-Math.exp(-dt*3.1);ride+=(want-ride)*k;
+    if(!close&&Math.abs(want-ride)<.6)close=true;
+    ride+=(want-ride)*(1-Math.exp(-dt*(close?11:3.1)));
     const i=stationAt(ride);
-    if(i!==cur){if(sites[i].state===2)show(i);else{need(i,true);ride=i>cur?sites[cur].to-.02:sites[cur].from+.02}}
+    if(i!==cur){if(sites[i].state===2)show(i);else{ride=i>cur?sites[cur].to-.02:sites[cur].from+.02;waiting=1e-4;need(i,true)}}
   }
-  const far=want=>Math.abs(stationAt(want)-cur)>1||Math.abs(want-ride)>150;
+  const far=want=>Math.abs(stationAt(want)-cur)>1||Math.abs(want-ride)>70;
   function step(t){
     raf=requestAnimationFrame(step);
     let dt=Math.min(.05,(t-prev)/1000);
-    if(idle>90&&t-prev<30&&!queue.length&&!leap)return;      // a still scene needs fewer frames
+    if(idle>90&&t-prev<30&&!queue.length&&!leap&&Math.abs(scrollY-Y)<1)return;      // a still scene needs fewer frames
     const raw=t-prev;prev=t;clock+=dt;
-    const want=metres(scrollY),old=ride;
+    follow(clamp(raw/1000,0,.15));
+    const want=metres(Y),old=ride;
+    if(waiting){                                               // no scene for this place yet: its still is shown, and all the time goes into making it
+      const i=stationAt(want), q=beatIn(i);
+      if(sites[i].state===2){if(i!==cur)show(i);ride=want;close=true;force=rush=speed=swing=swingV=0;leap=null;waiting=0;idle=0;stage(dt,false);draw();root.classList.remove('await')}
+      else{need(i,true);waiting+=dt;if(lay(q))root.classList.add('await');
+        const hid=root.classList.contains('await')&&(hush+=dt)>.6;if(!hid){stage(dt,false);draw()}
+        work(hid?30:14,true);hear?.(0,0,dt,sites[cur].def,cover,!!veil?.housed);return}
+    }
+    hush=0;
     if(!leap&&far(want)){leap={phase:0,pass:PASS.fog({tint:[0,1,2].map(j=>mix(row.hor[j],row.mid[j],.5)*.8),night:row.night>.8})}}
     if(leap){                                                  // a far stop: cover, change, reveal
       if(leap.phase===0){force=Math.min(1,force+dt/.3);if(force>=1)leap.phase=1}
-      if(leap.phase===1){const i=stationAt(want);need(i,true);if(sites[i].state===2){if(i!==cur)show(i);ride=want;leap.phase=2;leap.wait=.1}}
+      if(leap.phase===1){const i=stationAt(want);if(sites[i].state===2){if(i!==cur)show(i);ride=want;close=true;leap.phase=2;leap.wait=.1}else{waiting=1e-4;need(i,true)}}
       else if(leap.phase===2){chase(want,dt);if(far(want))leap.phase=0;else if((leap.wait-=dt)<0){force=Math.max(0,force-dt/.75);if(!force)leap=null}}
     }else chase(want,dt);
     const v=leap&&leap.phase<2?0:(ride-old)/Math.max(dt,.004),acc=(v-speed)/Math.max(dt,.004);speed=v;if(Math.abs(v)>.5)dir=Math.sign(v);
@@ -343,11 +355,12 @@ async function viajeStart(){
     stage(dt,false);draw();hear?.(v,rush,dt,sites[cur].def,cover,!!veil?.housed);
     // the next place, and the one behind, are made ready while this one is looked at
     if(age>40&&!queue.length){enqueue(first);need(cur+dir);need(cur-dir)}
+    if(age>20&&yv){const n=sites[cur+heading];if(n&&n.state!==2)BEATS.forEach(q=>{if(q.i===n.i)picture(q)})}     // on the way to a place that is not ready: its stills are fetched
     work(leap&&leap.phase===1?26:idle>20?8:3.5,(Math.abs(v)<1.5&&rush<.1)||cover>.985);
     if(++age>70&&idle<60&&raw<200&&!queue.length){slow+=raw;if(++count===40){const a=slow/40;slow=count=0;bad=a>18.8?bad+1:0;if((bad>1||a>45)&&q<LEVEL.length-1){bad=0;q=Math.min(LEVEL.length-1,q+(a>36?2:1));size()}}}
   }
   let frozen=null;
-  const go=()=>{if(!raf&&!frozen&&seen&&!document.hidden&&!calm.matches){prev=performance.now();idle=0;raf=requestAnimationFrame(step)}}, halt=()=>{cancelAnimationFrame(raf);raf=0};
+  const go=()=>{if(!raf&&!frozen&&seen&&!document.hidden&&!calm.matches){driven=true;prev=performance.now();idle=0;raf=requestAnimationFrame(step)}}, halt=()=>{driven=false;cancelAnimationFrame(raf);raf=0};
   document.addEventListener('visibilitychange',()=>document.hidden?halt():go());
   new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen?go():halt()}).observe($('#stage'));
 
@@ -355,21 +368,22 @@ async function viajeStart(){
   let held=-1,pend=0,turn=0;
   async function hold(must){
     if(frozen||!calm.matches||(!must&&here===held))return;const first=held<0,mine=++turn,b=here,i=BEATS[b].i;held=b;clearTimeout(pend);
-    const paint=()=>{if(mine!==turn||!calm.matches)return;if(cur!==i)show(i);ride=STOPS[b];rush=0;swing=0;speed=0;force=0;leap=null;stage(0,true);draw();root.classList.remove('between')};
+    const paint=()=>{if(mine!==turn||!calm.matches)return;if(cur!==i)show(i);ride=STOPS[b];rush=0;swing=0;speed=0;force=0;leap=null;stage(0,true);draw();root.classList.remove('between','await')};
     if(!first&&!must)root.classList.add('between');
+    if(sites[i].state!==2)picture(BEATS[b])?.im.decode().then(()=>{if(mine===turn&&calm.matches&&sites[i].state!==2){lay(BEATS[b]);root.classList.add('await')}},()=>{});
     const t0=performance.now();await ensure(i);
     if(first||must)paint();else pend=setTimeout(paint,Math.max(0,290-(performance.now()-t0)));
   }
   addEventListener('scroll',()=>hold(),{passive:true});
   function mode(){root.classList.toggle('cut',calm.matches);
     if(calm.matches){halt();hold(true)}
-    else{held=-1;turn++;root.classList.remove('between');const g=metres(scrollY),i=stationAt(g);if(i===cur){ride=g;go()}else ensure(i).then(()=>{show(i);ride=metres(scrollY);go()})}}
+    else{held=-1;turn++;root.classList.remove('between');const g=metres(Y),i=stationAt(g);if(i===cur){ride=g;go()}else ensure(i).then(()=>{show(i);ride=metres(Y);go()})}}
   calm.addEventListener('change',mode);
   let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{size();frozen?frozen():calm.matches?hold(true):(idle=0,go())},80)});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();halt();goFlat()});
 
   size();
-  { const g=metres(scrollY),i=stationAt(g);atOnce(sites[i]);show(i);ride=g-(scrollY<40&&!calm.matches?26:0) }
+  { const g=metres(Y),i=stationAt(g);atOnce(sites[i]);show(i);ride=g-(Y<40&&!calm.matches?26:0) }
   stage(0,calm.matches);gl.compile(world,cam);draw();
 
   /* for the artists and for stills.mjs: go somewhere, stop the clock, count what is drawn */
@@ -377,11 +391,11 @@ async function viajeStart(){
     sites,U,T,gl,cam,world,beats:BEATS.map(q=>({id:q.id,key:q.st.key,s:q.s,place:q.place})),
     /* freeze(place key or stop number, own metres or nothing for the stop, clock): one exact frame */
     async freeze(key,s,clk=11,plain=false){halt();frozen=()=>{};const i=typeof key==='number'?key:sites.findIndex(p=>p.key===key);await ensure(i);const p=sites[i];if(cur!==i)show(i);
-      const b=beatAt(i,s);if(b>=0){scrollTo({top:settle(b),behavior:'instant'});paintWords()}                    // the words of the beat that rests there come with it
+      const b=beatAt(i,s);if(b>=0){scrollTo({top:settle(b),behavior:'instant'});Y=clamp(scrollY,0,end);yv=0;paintWords()}                    // the words of the beat that rests there come with it
       frozen=()=>{if(cur!==i)show(i);ride=p.at+((s??p.rests[0])-p.stop);rush=0;swing=0;speed=0;force=0;leap=null;clock=clk;bare=plain;stage(0,true);draw()};root.classList.add('live');root.classList.remove('between');root.classList.toggle('bare',plain);frozen();return this.stats()},
     /* at(y): the metre of the line that a scroll position stands for. scrub(y, clock): the exact frame of one scroll position, words and all */
     at:y=>metres(y),
-    async scrub(y,clk=11){halt();frozen=()=>{};const g=metres(y),i=stationAt(g);await ensure(i);scrollTo({top:y,behavior:'instant'});paintWords();
+    async scrub(y,clk=11){halt();frozen=()=>{};const g=metres(y),i=stationAt(g);await ensure(i);scrollTo({top:y,behavior:'instant'});Y=y;yv=0;paintWords();
       frozen=()=>{if(cur!==i)show(i);ride=g;rush=0;swing=0;speed=0;force=0;leap=null;clock=clk;bare=false;stage(0,true);draw()};root.classList.add('live');root.classList.remove('between','bare');frozen();return this.stats()},
     perf,
     stats(){const p=sites[cur];let tris=0,meshes=0;p.sink.group.traverse(o=>{if(o.isMesh){meshes++;tris+=o.userData.tris||0}});return{place:p.key,s:+p.local(ride).toFixed(2),tris:Math.round(tris),meshes,drawn:seen_,textures:gl.info.memory.textures,level:q,quality:{density:+gl.getPixelRatio().toFixed(2),samples:LEVEL[q][1],shadows:U.uShK.value>0?(LEVEL[q][2]>2?2048:1024):0,cascades:U.uShK.value>0?(LEVEL[q][2]>1?2:1):0,creases:!!LEVEL[q][3]},card,cover:+cover.toFixed(3)}},
@@ -396,7 +410,7 @@ async function viajeStart(){
     /* one still of a stop without the words' shade, as a picture for the page that has no WebGL (stills.mjs) */
     async still(key,quality=.74,s){await this.freeze(key,s,11,true);frozen();return canvas.toDataURL('image/webp',quality)}
   };
-  requestAnimationFrame(()=>{root.classList.add('live');mode()});
+  requestAnimationFrame(()=>{root.classList.add('live');mode();BEATS.forEach(q=>{if(q.i===cur+1)picture(q)})});       // the first roll often starts before the next place is ready
   setTimeout(()=>document.querySelectorAll('.panel img').forEach(i=>i.loading='eager'),4000);   // the panels' pictures, before anybody gets there
 }
 viajeStart().catch(e=>{console.error(e);goFlat()});
