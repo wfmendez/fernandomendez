@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--{{HEAD}}-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the page's own face first; the faces of the brands arrive on their own and hold nothing up -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@400;500;600&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..600;1,400&family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Fraunces:wght@600..800&family=Geist:wght@400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400..800&family=Jost:wght@300..600&family=Parisienne&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+<style>
+/*{{STYLE}}*/
+</style>
+<script>document.documentElement.className='js opening'</script>
+</head>
+<body>
+<div id="stage" aria-hidden="true">
+  <div class="still" id="still"></div>
+  <canvas id="lake"></canvas>
+</div>
+<script>/* one frame of each beat, kept by the id of its section: the first is shown while the scene loads, all of them where WebGL is missing */
+window.STILLS=/*{{STILLS}}*/{};
+if(STILLS.top)document.getElementById("still").style.backgroundImage="url("+STILLS.top+")"</script>
+
+<header class="bar">
+  <a class="me" href="#top">Fernando Mendez</a>
+  <nav aria-label="Main">
+    <a class="dup" href="#collab-map">Work</a>
+    <a class="dup" href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="snd" type="button" id="snd" aria-pressed="false" hidden>Sound: off</button>
+  </nav>
+</header>
+
+<main>
+  <section class="leg" id="top" data-at="lake">
+    <div class="frame"><div class="words">
+      <h1>Fernando Mendez</h1>
+      <p class="role">AI product engineer in Caracas, Venezuela</p>
+      <p class="reach"><a class="mail" href="mailto:wuillian.f.mendez@gmail.com">wuillian.f.mendez@gmail.com</a></p>
+    </div>
+    <p class="hint">Scroll to follow the line</p></div>
+  </section>
+
+  <p class="chapter" data-before="miami">Work for clients</p>
+
+  <!-- Miami -->
+  <section class="leg place" id="miami" data-at="miami">
+    <div class="frame"><div class="words">
+      <h2>Miami, United States</h2>
+      <p class="role">Collab Collective Studio is based here.</p>
+    </div></div>
+  </section>
+
+  <section class="leg project" id="collab-map" data-at="miami" data-rest="0">
+    <div class="frame"><article class="panel b-collab" aria-labelledby="n-collab">
+      <h3 class="nm" id="n-collab">Collab Map</h3>
+      <p class="what">More than 5,000 stores on one live map for field-sales teams. Reps log a visit 4× faster, by the project’s own figure.</p>
+      <ul class="facts">
+        <li><b>5,000+</b> stores</li>
+        <li><span>Visits logged</span> <b>4×</b> faster</li>
+      </ul>
+      <p class="part"><span class="k">My part</span> Architecture and full-stack development, at Collab Collective Studio. <a class="log" href="/work/collab-map" aria-label="Read how Collab Map was built">Read how it was built</a></p>
+      <div class="stack"><span class="k">Built with</span> <ul><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>PostGIS</li><li>Google Maps</li></ul></div>
+      <figure class="shot">
+        <svg viewBox="0 0 520 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawing, not a screen of the product: pins on a street grid, joined by one route.">
+          <g fill="#111" stroke="#1F1F1F">
+            <rect x="12" y="12" width="84" height="60" rx="4"/><rect x="108" y="12" width="106" height="60" rx="4"/><rect x="226" y="12" width="76" height="60" rx="4"/><rect x="314" y="12" width="104" height="60" rx="4"/><rect x="430" y="12" width="78" height="60" rx="4"/>
+            <rect x="12" y="84" width="108" height="72" rx="4"/><rect x="132" y="84" width="96" height="72" rx="4"/><rect x="240" y="84" width="104" height="72" rx="4"/><rect x="356" y="84" width="76" height="72" rx="4"/><rect x="444" y="84" width="64" height="72" rx="4"/>
+            <rect x="12" y="168" width="70" height="70" rx="4"/><rect x="94" y="168" width="108" height="70" rx="4"/><rect x="214" y="168" width="88" height="70" rx="4"/><rect x="314" y="168" width="84" height="70" rx="4"/>
+          </g>
+          <path d="M398 250C398 214 430 186 474 176 494 171 508 168 520 168V250Z" fill="#0F1419" stroke="#0A0A0A" stroke-width="12" paint-order="stroke"/>
+          <path d="M398 250C398 214 430 186 474 176 494 171 508 168 520 168" fill="none" stroke="#1F1F1F"/>
+          <g fill="none" stroke="#CBFF47" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M40 162H118Q126 162 126 154V86Q126 78 134 78H342Q350 78 350 86V154Q350 162 358 162H404" stroke-width="9" opacity=".12"/>
+            <path d="M40 162H118Q126 162 126 154V86Q126 78 134 78H342Q350 78 350 86V154Q350 162 358 162H404" stroke-width="2.5"/>
+            <path d="M404 162H430Q438 162 438 154V86Q438 78 446 78H490" stroke-width="3" stroke-dasharray="0 9"/>
+          </g>
+          <circle cx="40" cy="162" r="5" fill="#0A0A0A" stroke="#CBFF47" stroke-width="2.5"/>
+          <g stroke="#0A0A0A" stroke-width="2">
+            <circle cx="126" cy="120" r="6" fill="#22C55E"/><circle cx="204" cy="78" r="6" fill="#22C55E"/><circle cx="286" cy="78" r="6" fill="#F59E0B"/><circle cx="350" cy="120" r="6" fill="#22C55E"/>
+            <circle cx="60" cy="78" r="6" fill="#8B5CF6"/><circle cx="234" cy="124" r="6" fill="#22C55E"/><circle cx="308" cy="42" r="6" fill="#3B82F6"/><circle cx="208" cy="204" r="6" fill="#22C55E"/><circle cx="88" cy="210" r="6" fill="#F59E0B"/><circle cx="308" cy="200" r="6" fill="#22C55E"/><circle cx="492" cy="78" r="6" fill="#3B82F6"/>
+          </g>
+          <circle cx="404" cy="162" r="15" fill="#CBFF47" opacity=".25"/><circle cx="404" cy="162" r="11" fill="#CBFF47"/><circle cx="404" cy="162" r="8" fill="#F59E0B"/>
+        </svg>
+        <figcaption>It is a private system, so there is no public link.</figcaption>
+      </figure>
+    </article></div>
+  </section>
+
+  <!-- Lima -->
+  <section class="leg place" id="lima" data-at="peru">
+    <div class="frame"><div class="words">
+      <h2>Lima, Peru</h2>
+      <p class="role">Sally Dress is a dress brand from here.</p>
+    </div></div>
+  </section>
+
+  <section class="leg project" id="sally-dress" data-at="peru" data-rest="0">
+    <div class="frame"><article class="panel b-sally" aria-labelledby="n-sally">
+      <h3 class="nm" id="n-sally">Sally Dress</h3>
+      <p class="what">An online shop for a dress brand in Peru, with Yape, Plin and card payments.</p>
+      <p class="part"><span class="k">My part</span> I did the development through NexDevp, the studio I co-founded. <em>The design is the client’s.</em> <a class="log" href="/work/sally-dress" aria-label="Read how Sally Dress was built">Read how it was built</a></p>
+      <ul class="facts"><li>86 of my pull requests merged</li><li>Stock per size, order tracking and a loyalty club</li></ul>
+      <p class="stack"><span class="k">Built with</span> Next.js 16, TypeScript, Supabase, Tailwind CSS, Izipay, Claude</p>
+      <figure class="shot">
+        <div class="laptop"><div class="scr"><img src="img/sally-desk.jpg" width="1040" height="650" alt="The home page of sally-dress.com on a laptop: the brand’s header and a garden photograph of the new collection." loading="lazy" decoding="async"></div></div>
+        <div class="phone"><img src="img/sally-phone.jpg" width="390" height="844" alt="The same home page on a phone." loading="lazy" decoding="async"></div>
+      </figure>
+      <a class="go" href="https://sally-dress.com" target="_blank" rel="noopener">Visit sally-dress.com</a>
+    </article></div>
+  </section>
+
+  <!-- Utah -->
+  <section class="leg place" id="utah" data-at="utah">
+    <div class="frame"><div class="words">
+      <h2>Utah, United States</h2>
+      <p class="role">SCE International is based here.</p>
+    </div></div>
+  </section>
+
+  <section class="leg project" id="sce-core" data-at="utah" data-rest="0">
+    <div class="frame"><article class="panel b-sce" aria-labelledby="n-sce">
+      <h3 class="nm" id="n-sce"><img src="img/sce-wordmark.png" width="459" height="120" alt="SCE Core"></h3>
+      <p class="what"><strong>A business management app for SCE International, in Utah:</strong> budgets, approvals by role, live margins and real-time expense tracking.</p>
+      <p class="part"><span class="k">My part</span> <span class="v">We built it at NexDevp, the studio I co-founded, and I help maintain it.</span></p>
+      <ul class="facts"><li>Approvals by role</li><li>A portal for workers’ salaries and advances</li></ul>
+      <p class="stack"><span class="k">Built with</span> <span class="v">Next.js 16, TypeScript, Supabase, Resend</span></p>
+      <figure class="shot"><img src="img/sce-signin.jpg" width="1040" height="813" alt="The sign-in screen of SCE Core, in Spanish: the only public screen of an internal app." loading="lazy" decoding="async"></figure>
+      <a class="go" href="https://scecore.app" target="_blank" rel="noopener">Visit scecore.app</a>
+    </article></div>
+  </section>
+
+  <!-- Madrid -->
+  <section class="leg place" id="madrid" data-at="madrid">
+    <div class="frame"><div class="words">
+      <h2>Madrid, Spain</h2>
+      <p class="role">Three of my clients are here.</p>
+    </div></div>
+  </section>
+
+  <section class="leg project" id="amarhte" data-at="madrid" data-rest="0">
+    <div class="frame"><article class="panel b-amarhte" aria-labelledby="n-amarhte">
+      <h3 class="nm" id="n-amarhte">Amarhte</h3>
+      <p class="what">A website in Spanish, English and Portuguese for a wellbeing studio, <em>with booking, a guided breathing exercise and a dosha test.</em></p>
+      <p class="part"><span class="k">My part</span> Built through NexDevp, the studio I co-founded. <a class="log" href="/work/amarhte" aria-label="Read how Amarhte was built">Read how it was built</a></p>
+      <div class="scene">
+        <figure class="shot"><div class="laptop"><div class="scr"><img src="img/amarhte-breathing.jpg" width="1040" height="585" alt="The guided breathing exercise on amarhte.com: a large serif headline beside a terracotta circle that starts the minute." loading="lazy" decoding="async"></div></div></figure>
+        <ul class="facts"><li>Three languages</li><li>Booking through Cal.com</li></ul>
+      </div>
+      <p class="stack"><span class="k">Built with</span> Next.js 16, TypeScript, next-intl, Cal.com</p>
+      <a class="go" href="https://amarhte.com" target="_blank" rel="noopener">Visit amarhte.com</a>
+    </article></div>
+  </section>
+
+  <section class="leg project" id="perez-rojas" data-at="madrid" data-rest="1">
+    <div class="frame"><article class="panel b-perez" aria-labelledby="n-perez">
+      <div class="top">
+        <h3 class="nm" id="n-perez">Pérez Rojas <span>Abogados</span></h3>
+        <p class="what">A bilingual website for a criminal defense firm: confidential consultation requests, a 24/7 emergency line and a publications section.</p>
+        <p class="part"><span class="k">My part</span> Built through NexDevp, the studio I co-founded.</p>
+      </div>
+      <div class="navy">
+        <ul class="facts"><li>Confidential consultation requests</li><li>A 24/7 emergency line</li></ul>
+        <figure class="shot"><div class="laptop"><div class="scr"><img src="img/perez-areas.jpg" width="1040" height="585" alt="The practice areas on perezrojasabogados.com: three navy cards with gold Roman numerals." loading="lazy" decoding="async"></div></div></figure>
+        <p class="stack"><span class="k">Built with</span> Next.js 16, TypeScript, next-intl, Resend, Tailwind CSS</p>
+        <a class="go" href="https://www.perezrojasabogados.com/es" target="_blank" rel="noopener">Visit perezrojasabogados.com</a>
+      </div>
+    </article></div>
+  </section>
+
+  <section class="leg project" id="tina-cabrera" data-at="madrid" data-rest="2">
+    <div class="frame"><article class="panel b-tina" aria-labelledby="n-tina">
+      <h3 class="nm" id="n-tina">Tina <em>Cabrera</em></h3>
+      <p class="what">Online booking, a page per specialty for local search, <em>and a panel where the owner edits services, prices and photos.</em></p>
+      <figure class="shot"><div class="laptop"><div class="scr"><img src="img/tina-specialities.jpg" width="1040" height="650" alt="The three specialties on tinacbeautysalon.com: round white cards with line drawings in gold arches." loading="lazy" decoding="async"></div></div></figure>
+      <ul class="facts"><li>A page per specialty</li><li>The owner edits services, prices and photos</li></ul>
+      <p class="part"><span class="k">My part</span> Built through NexDevp, the studio I co-founded.</p>
+      <p class="stack"><span class="k">Built with</span> Next.js 16, TypeScript, Supabase</p>
+      <a class="go" href="https://www.tinacbeautysalon.com" target="_blank" rel="noopener">Visit tinacbeautysalon.com</a>
+    </article></div>
+  </section>
+
+  <p class="chapter" data-before="andes">My own products</p>
+
+  <!-- The Andes -->
+  <section class="leg place" id="andes" data-at="andes">
+    <div class="frame"><div class="words">
+      <h2>The Andes, Latin America</h2>
+      <p class="role">Trayecto is for people in Latin America.</p>
+    </div></div>
+  </section>
+
+  <section class="leg project" id="trayecto" data-at="andes" data-rest="0">
+    <div class="frame"><article class="panel b-trayecto" aria-labelledby="n-trayecto">
+      <h3 class="nm" id="n-trayecto">Trayecto</h3>
+      <p class="what">My own AI product, for people in Latin America who want an international remote career. It is one journey on an illustrated map: <em>get to know yourself, plan the move, apply.</em></p>
+      <p class="part"><span class="k">My part</span> Founder. It is my own product. <a class="log" href="/work/trayecto" aria-label="Read how Trayecto was built">Read how it was built</a></p>
+      <ul class="facts"><li>Since November 2025</li><li>In Spanish, English and Portuguese</li></ul>
+      <p class="stack"><span class="k">Built with</span> Next.js 15, TypeScript, Prisma, Groq, NextAuth</p>
+      <figure class="shot"><div class="phone"><img src="img/trayecto-phone-map.jpg" width="480" height="1039" alt="The map of Trayecto on a phone, in Spanish: the journey in regions and numbered stops." loading="lazy" decoding="async"></div></figure>
+      <a class="go" href="https://trayecto.app" target="_blank" rel="noopener">Visit trayecto.app</a>
+    </article></div>
+  </section>
+
+  <!-- Cambridge -->
+  <section class="leg place" id="cambridge" data-at="cambridge">
+    <div class="frame"><div class="words">
+      <h2>Cambridge, England</h2>
+      <p class="role">Cíl prepares you for the Cambridge B1, B2 and C1 exams.</p>
+    </div></div>
+  </section>
+
+  <section class="leg project" id="cil" data-at="cambridge" data-rest="0">
+    <div class="frame"><article class="panel b-cil" aria-labelledby="n-cil">
+      <h3 class="nm" id="n-cil"><img src="img/cil-wordmark.png" width="582" height="234" alt="Cíl"></h3>
+      <p class="what">My study app for the Cambridge B1, B2 and C1 exams. It explains why each answer is right, and an AI can review your writing.</p>
+      <p class="part"><span class="k">My part</span> It is my own product. <a class="log" href="/work/cil" aria-label="Read how Cíl was built">Read how it was built</a></p>
+      <ul class="facts"><li>Works offline, with no account</li><li>Android, Windows and web</li></ul>
+      <div class="stack"><span class="k">Built with</span> <ul><li>Flutter</li><li>Dart</li><li>Vercel Functions</li><li>Groq</li><li>Anthropic</li></ul></div>
+      <figure class="shot"><div class="phone"><img src="img/cil-phone-feedback.jpg" width="480" height="1039" alt="A practice question in Cíl on a phone: the right answer marked, and the paragraph that explains why it is right." loading="lazy" decoding="async"></div></figure>
+      <a class="go" href="https://github.com/wfmendez/cambridge-helper-cumorah" target="_blank" rel="noopener">Read the code on GitHub</a>
+    </article></div>
+  </section>
+
+  <p class="chapter" data-before="caracas">About me</p>
+
+  <!-- Caracas -->
+  <section class="leg place" id="caracas" data-at="caracas">
+    <div class="frame"><div class="words">
+      <h2>Caracas, Venezuela</h2>
+      <p class="role">Home.</p>
+    </div></div>
+  </section>
+
+  <section class="leg project" id="about" data-at="caracas" data-rest="0">
+    <div class="frame"><div class="words">
+      <h3>About me</h3>
+      <p>I am an AI product engineer. I work remotely and I am open to relocation.</p>
+      <dl class="facts">
+        <dt>Home</dt><dd>Caracas, Venezuela</dd>
+        <dt>Time</dt><dd>UTC−4<span id="now"></span></dd>
+        <dt>Languages</dt><dd>Spanish (native), English (B2)</dd>
+      </dl>
+      <p class="more"><a href="/Fernando_Mendez_CV.pdf" target="_blank" rel="noopener">Read my CV (PDF)</a> <a href="/about">My experience</a> <a href="/archive">More projects</a></p>
+    </div></div>
+  </section>
+
+  <section class="leg" id="contact" data-at="lakeNight">
+    <div class="frame"><div class="words">
+      <h2>You can reach me here</h2>
+      <p class="bigmail"><a class="mail" id="mail" href="mailto:wuillian.f.mendez@gmail.com">wuillian.f.mendez@gmail.com</a><button class="copy" type="button" id="copy">Copy</button></p>
+      <ul class="reach-list">
+        <li><a href="https://wa.me/584144896306" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.linkedin.com/in/wf-mendez/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/wfmendez" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/Fernando_Mendez_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+    </div></div>
+  </section>
+</main>
+
+<nav class="line" aria-label="Stops on the line">
+  <button class="hop" type="button" data-hop="-1">Back</button>
+  <div class="rail"><i></i><ol>
+    <li><a href="#top"><span>Start</span></a></li>
+    <li><b class="ch">Work for clients</b><a href="#collab-map"><span>Collab Map</span> <small>Miami, United States</small></a></li>
+    <li><a href="#sally-dress"><span>Sally Dress</span> <small>Lima, Peru</small></a></li>
+    <li><a href="#sce-core"><span>SCE Core</span> <small>Utah, United States</small></a></li>
+    <li><a href="#amarhte"><span>Amarhte</span> <small>Madrid, Spain</small></a></li>
+    <li><a href="#perez-rojas"><span>Pérez Rojas</span> <small>Madrid, Spain</small></a></li>
+    <li><a href="#tina-cabrera"><span>Tina Cabrera</span> <small>Madrid, Spain</small></a></li>
+    <li><b class="ch">My own products</b><a href="#trayecto"><span>Trayecto</span> <small>The Andes, Latin America</small></a></li>
+    <li><a href="#cil"><span>Cíl</span> <small>Cambridge, England</small></a></li>
+    <li><b class="ch">About me</b><a href="#about"><span>About</span> <small>Caracas, Venezuela</small></a></li>
+    <li><a href="#contact"><span>Contact</span></a></li>
+  </ol>
+  <p class="where" aria-hidden="true"><span></span> <small></small></p></div>
+  <button class="hop" type="button" data-hop="1">Next</button>
+</nav>
+
+<script type="module">
+/*{{SCRIPT}}*/
+</script>
+</body>
+</html>

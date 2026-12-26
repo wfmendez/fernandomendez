@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
 import { certifications, education, skills, volunteering, type SkillIcon } from '@/data/about';
 import { timeline } from '@/data/experience';
-import { SITE_URL, personJsonLd, websiteRef, type NavItem } from '@/data/site';
+import { OG_IMAGES, SITE_URL, personJsonLd, websiteRef, type NavItem } from '@/data/site';
 
 const title = 'About — Fernando Mendez | AI Product Engineer';
 const description =
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
     'Automation', 'n8n', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'Flutter', 'React', 'Venezuela',
   ],
   alternates: { canonical: '/about' },
-  openGraph: { type: 'profile', title, description: socialDescription, url: '/about' },
-  twitter: { title, description: socialDescription },
+  openGraph: { type: 'profile', title, description: socialDescription, url: '/about', images: OG_IMAGES },
+  twitter: { card: 'summary_large_image', title, description: socialDescription },
 };
 
 const navItems: NavItem[] = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
-  { href: '/#projects', label: 'Projects' },
+  { href: '/#collab-map', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
   { href: '#education', label: 'Education' },
   { href: '/#contact', label: 'Contact' },
@@ -98,6 +98,7 @@ export default function AboutPage() {
       />
       <Navbar items={navItems} ctaHref="/#contact" logoHref="/" />
 
+      <main>
       {/* ===================== ABOUT ===================== */}
       <section id="about">
         <div className="container">
@@ -117,9 +118,9 @@ export default function AboutPage() {
             </div>
             <div className="about-text">
               <span className="section-label reveal-up">About Me</span>
-              <h2 className="section-title reveal-up">
+              <h1 className="section-title reveal-up">
                 From idea to <span className="marker">AI-powered products</span>
-              </h2>
+              </h1>
               <p className="about-body reveal-up">
                 I&apos;m an AI Product Engineer pursuing a Bachelor of Software Development at BYU-Idaho. I take an
                 idea from problem definition to production — product flows, frontend, backend, databases, AI
@@ -261,6 +262,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <Footer brandHref="/" topHref="#about" />
     </>

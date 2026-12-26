@@ -195,6 +195,9 @@
   width: 16px;
   height: 16px;
 }
+.archive-links { flex-wrap: wrap; align-items: center; }
+.archive-log { font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.archive-log:hover { color: var(--cobalt); }
 
 /* Experience Specific Column Widths */
 .col-period {

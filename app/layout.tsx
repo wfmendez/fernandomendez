@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Caveat, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
+import CommandPalette from '@/components/CommandPalette';
 import SiteShell from '@/components/SiteShell';
-import { OG_IMAGE, SITE_NAME, SITE_TITLE, SITE_URL } from '@/data/site';
+import { commands } from '@/data/commands';
+import { OG_IMAGE, OG_IMAGES, SITE_NAME, SITE_TITLE, SITE_URL } from '@/data/site';
 import './globals.css';
 
 // Self-hosted at build time: no request to Google, no render-blocking
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: SITE_NAME,
     locale: 'en_US',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, type: 'image/png', alt: SITE_TITLE }],
+    images: OG_IMAGES,
   },
   twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
 };
@@ -50,6 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body>
         <SiteShell>{children}</SiteShell>
+        <CommandPalette commands={commands} />
       </body>
     </html>
   );

@@ -6,7 +6,7 @@ import Logo from '@/components/Logo';
 import { ArrowIcon, ExternalIcon, GitHubIcon } from '@/components/icons';
 import { archiveProjects } from '@/data/projects';
 import { history } from '@/data/experience';
-import { SITE_NAME, SITE_URL, websiteRef } from '@/data/site';
+import { SITE_NAME, SITE_URL, websiteRef, OG_IMAGES } from '@/data/site';
 import './archive.css';
 
 const title = 'Project & Experience Archive — Fernando Mendez';
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     title,
     description,
     url: '/archive',
-    images: [{ url: '/assets/og-image.png', width: 1200, height: 630, alt: title }],
+    images: OG_IMAGES,
   },
-  twitter: { title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 function Tags({ tags, highlight }: { tags: string[]; highlight: number }) {
@@ -57,10 +57,10 @@ export default function ArchivePage() {
       />
 
       <header className="archive-header">
-        <Link href="/" className="back-link">
+        <a href="/" className="back-link">
           <ArrowIcon />
           <span>Back to Home</span>
-        </Link>
+        </a>
         <div className="nav-logo">
           <Logo size={36} />
         </div>
@@ -107,8 +107,8 @@ export default function ArchivePage() {
                       <Tags tags={project.tags} highlight={project.highlight} />
                     </td>
                     <td className="col-links">
-                      {project.href ? (
-                        <div className="archive-links">
+                      <div className="archive-links">
+                        {project.href ? (
                           <a
                             href={project.href}
                             target="_blank"
@@ -123,10 +123,15 @@ export default function ArchivePage() {
                           >
                             {project.linkKind === 'live' ? <ExternalIcon /> : <GitHubIcon />}
                           </a>
-                        </div>
-                      ) : (
-                        <span className="archive-tag">Private</span>
-                      )}
+                        ) : (
+                          <span className="archive-tag">{project.noLink ?? 'Private'}</span>
+                        )}
+                        {project.caseSlug && (
+                          <Link href={`/work/${project.caseSlug}`} className="archive-log" aria-label={`Read the ${project.title} logbook`}>
+                            Logbook
+                          </Link>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}

@@ -29,6 +29,11 @@ yarn-error.log*
 .vercel/
 .cache/
 
+# The home page, joined by ride/build.mjs
+.ride/
+public/ride/
+ride/.preview/
+
 # Next.js
 .next/
 out/

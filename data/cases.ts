@@ -1,4 +1,6 @@
 import type { StaticImageData } from 'next/image';
+import { collabMap } from './case-collab-map';
+import { sallyDress } from './case-sally-dress';
 import amarhteHome from '@/assets/projects/amarhte-home.jpg';
 import amarhteMobile from '@/assets/projects/amarhte-mobile.jpg';
 import amarhtePaths from '@/assets/projects/amarhte-paths.jpg';
@@ -21,10 +23,11 @@ import trayectoMobile from '@/assets/projects/trayecto-mobile.jpg';
 import trayectoQuiz from '@/assets/projects/trayecto-quiz.jpg';
 import trayectoVision from '@/assets/projects/trayecto-vision.jpg';
 
-export type LogKind = 'launch' | 'decision' | 'design' | 'build' | 'content';
+export type LogKind = 'problem' | 'launch' | 'decision' | 'design' | 'build' | 'content' | 'result';
 
 export type LogEntry = {
-  date: string;
+  // Missing in logbooks told by decisions instead of by date.
+  date?: string;
   kind: LogKind;
   title: string;
   text: string;
@@ -33,21 +36,39 @@ export type LogEntry = {
   // Where the entry comes from, shown in small print.
   source?: string;
   image?: { src: StaticImageData; alt: string; caption: string };
+  // A real excerpt from the project's code, highlighted at build time.
+  code?: CodeExcerpt;
 };
 
-// A client project told as a dated logbook, built from its git history.
+export type CodeExcerpt = {
+  file: string;
+  lang: 'js' | 'ts';
+  caption: string;
+  source: string;
+  // Permalink for public repositories; private ones show the file name only.
+  href?: string;
+};
+
+// A project told as a logbook, usually dated and built from its git history.
 export type CaseStudy = {
   slug: string;
   name: string;
   eyebrow: string;
-  tagline: string;
+  // The client's or the product's own line, quoted. Missing when it has none.
+  tagline?: string;
   intro: string;
-  url: string;
+  // Missing for private systems.
+  url?: string;
   // Date of the latest logbook entry (ISO), for the sitemap and metadata.
-  updated: string;
+  // Missing when the logbook has no dates.
+  updated?: string;
+  // Replaces the "day by day" heading of dated logbooks.
+  heading?: { title: string; intro: string };
   // Extra links shown next to the main URL (downloads, source code…).
   links?: { href: string; label: string }[];
-  cover: { src: StaticImageData; alt: string };
+  cover?: { src: StaticImageData; alt: string };
+  // A drawing shown instead of the cover when there is nothing to screenshot.
+  figure?: 'collab-map';
   mobile?: { src: StaticImageData; alt: string };
   facts: { label: string; value: string }[];
   stats: { value: string; label: string }[];
@@ -56,6 +77,8 @@ export type CaseStudy = {
 };
 
 export const cases: CaseStudy[] = [
+  collabMap,
+  sallyDress,
   {
     slug: 'cil',
     name: 'Cíl',
@@ -75,14 +98,14 @@ export const cases: CaseStudy[] = [
     },
     mobile: { src: cilMobile, alt: 'Cíl practice screen on a phone, with the bottom navigation bar' },
     facts: [
-      { label: 'Dates', value: 'Sep 29 – 30, 2026' },
+      { label: 'Dates', value: 'Since Sep 29, 2026' },
       { label: 'Platforms', value: 'Android · Windows · Web' },
       { label: 'Stack', value: 'Flutter · Vercel Functions · Groq / Anthropic' },
     ],
     stats: [
       { value: '240', label: 'exam questions' },
       { value: '22', label: 'writing tasks' },
-      { value: '33', label: 'commits' },
+      { value: '33', label: 'commits in the first two days' },
     ],
     weeks: [
       { id: 'launch-day', label: 'Sep 29 · Launch day' },
@@ -175,6 +198,23 @@ export const cases: CaseStudy[] = [
         kind: 'decision',
         title: 'No paid review for random keystrokes',
         text: 'Thirty random keystrokes passed the word minimum and cost two AI calls for an error. The server now checks that the answer reads as English before calling a model, with a threshold low enough never to turn a real answer away, and tells the learner what to fix.',
+        code: {
+          file: 'server/writing-review.cjs',
+          lang: 'js',
+          caption: 'The check runs before any provider is called. `common` holds about a hundred English function words.',
+          href: 'https://github.com/wfmendez/cambridge-helper-cumorah/blob/fa4cc10/server/writing-review.cjs#L114-L135',
+          source: `function looksLikeEnglish(text) {
+  const words = text.toLowerCase().match(/[a-z]+/g) || [];
+  if (!words.length) return false;
+  return words.filter(word => common.has(word)).length / words.length >= 0.15;
+}
+
+// …inside validateInput():
+if (!looksLikeEnglish(text)) {
+  throw new ReviewError(422, 'This does not read as an answer in English yet. Write it in full ' +
+    'English sentences, then ask for a review. Your draft is safe.');
+}`,
+        },
       },
       {
         date: 'Oct 21',
@@ -187,7 +227,7 @@ export const cases: CaseStudy[] = [
   {
     slug: 'amarhte',
     name: 'Amarhte',
-    eyebrow: 'Client case · 2026',
+    eyebrow: 'Client case · NexDevp · 2026',
     tagline: 'Start with amarhte.',
     intro:
       'A website for an integral-wellbeing studio in Madrid offering emotional support, therapeutic Reiki, Ayurvedic massage and coaching. Most visitors arrive not knowing where to start, so the site is built to guide them instead of selling to them.',
@@ -294,7 +334,7 @@ export const cases: CaseStudy[] = [
     tagline: 'Más allá del límite.',
     intro:
       'An online shop for a sportswear brand from Maracay, Venezuela. Customers browse the KA ELITE collection, pick colour and size, get a wholesale discount from six pieces, and send the order over WhatsApp with a PDF receipt. Payment is arranged in the chat.',
-    url: 'https://kenhion-allen.vercel.app',
+    url: 'https://kenhionallen.com',
     updated: '2026-10-02',
     links: [{ href: 'https://github.com/wfmendez/kenhion-allen', label: 'Source on GitHub' }],
     cover: {
@@ -385,7 +425,26 @@ export const cases: CaseStudy[] = [
         date: 'Oct 1',
         kind: 'decision',
         title: 'A set counts as two pieces',
-        text: 'The biker and top set now counts as two pieces toward the wholesale discount, as the brand sells it.',
+        text: 'The biker and top set now counts as two pieces toward the wholesale discount, as the brand sells it. The rule was written as a test first, in the client’s language, with the prices worked out in cents.',
+        code: {
+          file: 'src/features/cart/pricing.test.ts',
+          lang: 'ts',
+          caption: 'Vitest. Three sets are three items but six pieces, so the 15% wholesale discount applies.',
+          href: 'https://github.com/wfmendez/kenhion-allen/blob/1d93da3/src/features/cart/pricing.test.ts#L31-L43',
+          source: `it('el conjunto cuenta como 2 piezas: 3 conjuntos activan el descuento al mayor', () => {
+  const lines = resolveCartLines(
+    [{ productId: 13, color: 'verde', size: 'M', qty: 3 }],
+    products,
+  );
+  const totals = calculateTotals(lines);
+  expect(totals.itemCount).toBe(3);
+  expect(totals.wholesalePieces).toBe(6);
+  expect(totals.isWholesale).toBe(true);
+  // 3 × $44.67 = $134.01; 15% = $20.10
+  expect(totals.discountCents).toBe(2010);
+  expect(totals.totalCents).toBe(11391);
+});`,
+        },
       },
       {
         date: 'Oct 2',
@@ -534,7 +593,7 @@ export const cases: CaseStudy[] = [
     eyebrow: 'Own product · since Nov 2025',
     tagline: 'Your future has no borders.',
     intro:
-      'An AI system for people in Latin America who want an international remote career. It started as FPY Academy, a learning platform, split into two products, Vision and Ascend, and in October became a single journey: get to know yourself, plan the move, apply.',
+      'An AI system for people in Latin America who want an international remote career. It started as a learning platform, split into two products, Vision and Ascend, and in October became a single journey: get to know yourself, plan the move, apply.',
     url: 'https://trayecto.app',
     updated: '2026-10-20',
     cover: {
@@ -565,7 +624,7 @@ export const cases: CaseStudy[] = [
         date: 'Apr 17',
         weekId: 'april',
         kind: 'launch',
-        title: 'Day one of code: the FPY Academy MVP',
+        title: 'Day one of code: the MVP',
         text: 'The project began in November 2025; the code starts here, as a learning platform. On its first day it already had course search, quizzes, PDF completion certificates, Google sign-in, file uploads and a welcome email.',
       },
       {
@@ -643,7 +702,7 @@ export const cases: CaseStudy[] = [
         date: 'Jun 29',
         weekId: 'rebrand',
         kind: 'decision',
-        title: 'FPY Academy becomes Trayecto',
+        title: 'The platform becomes Trayecto',
         text: 'A complete rebrand, down to the data model: fields were renamed in code and mapped to the existing columns, so no data had to move.',
       },
       {
@@ -665,6 +724,37 @@ export const cases: CaseStudy[] = [
         kind: 'decision',
         title: 'One journey instead of two products',
         text: 'The navigation became a map of the whole product: four regions, ten stops, branches and parallel routes. One file describes the map, and a test checks that every stop links to a page that exists.',
+        code: {
+          file: 'lib/journey.test.ts',
+          lang: 'ts',
+          caption: 'The test walks the app directory, turns every page.tsx into a route pattern and checks each link on the map against them.',
+          source: `describe("cada enlace existe como página", () => {
+  const appDir = join(process.cwd(), "app");
+  const routes: RegExp[] = [];
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else if (name === "page.tsx") {
+        const url = "/" + relative(appDir, dir).split(sep).filter((seg) => !/^\\(.*\\)$/.test(seg)).join("/");
+        routes.push(new RegExp("^" + url.replace(/\\[[^\\]]+\\]/g, "[^/]+").replace(/\\/$/, "") + "/?$"));
+      }
+    }
+  };
+  walk(appDir);
+
+  const hrefs = [
+    ...STOPS.flatMap((s) => [...s.tools.map((t) => t.href), ...(s.aliases ?? [])]),
+    ...ROUTES.flatMap((r) => [r.href, ...r.tools.map((t) => t.href)]),
+    ...REGIONS.flatMap((r) => [r.href, ...(r.landing ? [r.landing] : [])]),
+  ];
+
+  it.each(hrefs)("%s", (href) => {
+    expect(routes.some((re) => re.test(href))).toBe(true);
+    // …plus a check that Vision tabs exist
+  });
+});`,
+        },
       },
       {
         date: 'Oct 2',
@@ -699,5 +789,7 @@ export const cases: CaseStudy[] = [
     ],
   },
 ];
+
+export const datedCases = cases.filter((c): c is CaseStudy & { updated: string } => !!c.updated);
 
 export const getCase = (slug: string) => cases.find(c => c.slug === slug);
