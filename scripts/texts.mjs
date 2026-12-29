@@ -43,7 +43,7 @@ const walk = (node, where, key) => {
 
 for (const file of ['projects', 'cases', 'pictures', 'scenes', 'scenes-private', 'versions', 'about', 'experience']) {
   for (const [name, value] of Object.entries(await load(`data/${file}.ts`))) {
-    if (typeof value === 'function' || name === 'certifications') continue;
+    if (typeof value === 'function' || name === 'certificates') continue;
     if (name === 'kinds') Object.values(value).forEach(k => add(k, 'kind of project'));
     else if (Array.isArray(value)) walk(value, file);
     else for (const [slug, item] of Object.entries(value)) walk(item, `${file}/${slug}`);

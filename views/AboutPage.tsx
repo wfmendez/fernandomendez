@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import ContactLinks from '@/components/ContactLinks';
 import Footer from '@/components/Footer';
+import JobCard from '@/components/JobCard';
 import JsonLd from '@/components/JsonLd';
+import LogoTile from '@/components/LogoTile';
 import Navbar from '@/components/Navbar';
-import { certifications, education, skills, volunteering } from '@/data/about';
-import { timeline } from '@/data/experience';
+import { certificates, education, skills, volunteering } from '@/data/about';
+import { experience, otherWork } from '@/data/experience';
 import { OG_SITE, SITE_URL, personJsonLd, websiteRef } from '@/data/site';
 import { alternates, href, localize, ogLocale, say, type Lang } from '@/lib/i18n';
 import { shareImage } from './share';
@@ -55,6 +56,8 @@ export default function AboutPage({ lang }: { lang: Lang }) {
               <div><dt>{t('Based in')}</dt><dd>Caracas, Venezuela (UTC−4)</dd></div>
               <div><dt>{t('Work')}</dt><dd>{t('Remote, or open to relocation')}</dd></div>
               <div><dt>{t('Languages')}</dt><dd>{t('Spanish (native) and English (B2)')}</dd></div>
+              <div><dt>{t('Focus')}</dt><dd>{t('Full-stack AI applications, LLM systems and automation')}</dd></div>
+              <div><dt>{t('Main tools')}</dt><dd>TypeScript, Next.js, PostgreSQL, Supabase, Python, FastAPI</dd></div>
               <div><dt>{t('Studying')}</dt><dd>{t('Bachelor’s degree in Software Development, BYU-Idaho')}</dd></div>
             </dl>
           </div>
@@ -62,19 +65,15 @@ export default function AboutPage({ lang }: { lang: Lang }) {
 
         <section className="block" id="experience">
           <h2>{t('Experience')}</h2>
-          <div className="rows">
-            {localize(lang, timeline).map(item => (
-              <article key={item.period + item.title}>
-                <h3>{item.title}</h3>
-                <p className="where">{item.company}</p>
-                <span className="when">{item.period}</span>
-                <p>
-                  {item.highlight && <>{item.highlight.before}<Link href={href(lang, '/work/collab-map')}><strong>{item.highlight.strong}</strong></Link></>}
-                  {item.description}
-                </p>
-                <p className="small">{item.skills.join(', ')}</p>
-              </article>
-            ))}
+          <div className="jobs">
+            {localize(lang, experience).map(job => <JobCard key={job.company} job={job} lang={lang} />)}
+          </div>
+        </section>
+
+        <section className="block" id="other-work">
+          <h2>{t('Other work')}</h2>
+          <div className="jobs two">
+            {localize(lang, otherWork).map(job => <JobCard key={job.roles[0].title} job={job} lang={lang} />)}
           </div>
         </section>
 
@@ -87,13 +86,20 @@ export default function AboutPage({ lang }: { lang: Lang }) {
 
         <section className="block" id="education">
           <h2>{t('Education')}</h2>
-          <div className="rows">
+          <div className="jobs two">
             {localize(lang, education).map(item => (
-              <article key={item.title}>
-                <h3>{item.title}</h3>
-                <p className="where">{item.org}</p>
-                <span className="when">{item.period}</span>
-                <p>{item.description}</p>
+              <article className="job" key={item.title}>
+                <header>
+                  <LogoTile logo={item.logo} letters="F" />
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p className="soft">{item.org}</p>
+                  </div>
+                </header>
+                <div className="job-in">
+                  <p className="soft">{item.period}</p>
+                  <p>{item.description}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -101,14 +107,24 @@ export default function AboutPage({ lang }: { lang: Lang }) {
 
         <section className="block" id="certifications">
           <h2>{t('Certifications')}</h2>
-          <ul className="rows two tight">
-            {certifications.map(c => <li key={c.name}>{c.name}, {c.issuer}</li>)}
-          </ul>
+          <div className="jobs three">
+            {certificates.map(group => (
+              <article className="job" key={group.issuer}>
+                <header>
+                  <LogoTile logo={group.logo} />
+                  <h3>{group.issuer}</h3>
+                </header>
+                <ul className="job-in names">
+                  {group.names.map(c => <li key={c.name}>{'url' in c ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a> : c.name}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="block" id="volunteering">
           <h2>{t('Volunteer work')}</h2>
-          <div className="rows">
+          <div className="rows two">
             {localize(lang, volunteering).map(item => (
               <article key={item.title}>
                 <h3>{item.title}</h3>

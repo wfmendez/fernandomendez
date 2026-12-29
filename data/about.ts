@@ -1,3 +1,9 @@
+import anthropic from '@/assets/logos/anthropic.png';
+import byuIdaho from '@/assets/logos/byu-idaho.png';
+import byuPathway from '@/assets/logos/byu-pathway.png';
+import efSet from '@/assets/logos/ef-set.png';
+import ztm from '@/assets/logos/zero-to-mastery.png';
+
 export const skills: { title: string; description: string }[] = [
   {
     title: 'AI & LLM Apps',
@@ -30,6 +36,7 @@ export const education = [
     period: 'Jan 2022 to Dec 2027',
     title: 'Bachelor’s degree in Software Development',
     org: 'Brigham Young University–Idaho, Computer Software Engineering',
+    logo: byuIdaho,
     description:
       'Software engineering principles, OOP, algorithms, and full-stack design across frontend, backend, and database management.',
   },
@@ -37,6 +44,7 @@ export const education = [
     period: 'Jul 2023 to Present',
     title: 'Zero To Mastery Academy',
     org: 'Continuous learning, 11+ courses',
+    logo: ztm,
     description:
       'Self-driven specialization across AI agents (n8n), prompt engineering, React, TypeScript, Solidity & Web3, cybersecurity, and UI/UX design.',
   },
@@ -44,6 +52,7 @@ export const education = [
     period: 'Jan 2021 to Dec 2021',
     title: 'PathwayConnect',
     org: 'BYU-Pathway Worldwide',
+    logo: byuPathway,
     description:
       'Academic foundations and English proficiency: the way into the BYU-Idaho software degree.',
   },
@@ -51,27 +60,48 @@ export const education = [
     period: 'Jan 2019 to Apr 2019',
     title: 'Electronics Repair Technician',
     org: 'FUNVAL Colombia',
+    logo: undefined,
     description: 'Intensive 3-month program in hardware and software diagnosis, maintenance, and repair.',
   },
 ];
 
-export const certifications: { name: string; issuer: string }[] = [
-  { name: 'Claude Code 101', issuer: 'Anthropic' },
-  { name: 'Claude 101', issuer: 'Anthropic' },
-  { name: 'EF SET English B2', issuer: 'EF SET' },
-  { name: 'Build AI Agents with n8n', issuer: 'ZTM' },
-  { name: 'Prompt Engineering Bootcamp', issuer: 'ZTM' },
-  { name: 'Web3 Masterclass', issuer: 'ZTM' },
-  { name: 'Complete React Developer', issuer: 'ZTM' },
-  { name: 'TypeScript Bootcamp', issuer: 'ZTM' },
-  { name: 'Cybersecurity for Beginners', issuer: 'ZTM' },
-];
+// Grouped by who gives them. `url` opens the certificate itself.
+export const certificates = [
+  {
+    issuer: 'Anthropic',
+    logo: anthropic,
+    names: [
+      { name: 'Claude Code 101', url: 'https://verify.skilljar.com/c/ytmujbk9k7gz' },
+      { name: 'Claude 101', url: 'https://verify.skilljar.com/c/n89bi24rcoxg' },
+    ],
+  },
+  { issuer: 'EF SET', logo: efSet, names: [{ name: 'EF SET English B2' }] },
+  {
+    issuer: 'Zero To Mastery',
+    logo: ztm,
+    names: [
+      { name: 'Build AI Agents with n8n' },
+      { name: 'Prompt Engineering Bootcamp' },
+      { name: 'Web3 Masterclass' },
+      { name: 'Complete React Developer' },
+      { name: 'TypeScript Bootcamp' },
+      { name: 'Cybersecurity for Beginners' },
+    ],
+  },
+] satisfies { issuer: string; logo: typeof ztm; names: { name: string; url?: string }[] }[];
 
 export const volunteering = [
   {
+    title: 'Leader of a centre for young adults',
+    org: 'The Church of Jesus Christ, Caracas, Venezuela',
+    period: 'Sep 2025 to Feb 2026',
+    description:
+      'Led a community of about 300 young adults, and planned its activities with committees and 12 leaders.',
+  },
+  {
     title: 'Online Seminary Teacher (English)',
     org: 'The Church of Jesus Christ of Latter-day Saints',
-    period: 'Sep 2025 to 2026',
+    period: 'Sep 2025 to Jun 2026',
     description:
       'Taught weekly religion classes in English to American teenagers: prepared slides and activities, and led weekly conversations on an online platform.',
   },

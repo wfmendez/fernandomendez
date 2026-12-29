@@ -44,7 +44,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <Navbar lang={lang} path="/" />
       <main>
         <div className="wrap intro">
-          <h1>{t('I’m Fernando, an AI product engineer. I build the tools a business runs on.')}</h1>
+          <h1>{t('I’m Fernando Mendez, an AI product engineer. I build the tools a business runs on.')}</h1>
           <p>
             {t('Based in Caracas (UTC−4). I work remotely and I’m open to relocation. Open any project below to see what it does, my part in it, what went well and what went wrong.')}
           </p>

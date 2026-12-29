@@ -40,8 +40,8 @@ export const alternates = (lang: Lang, path: string) => ({
 
 // Which properties of the data are text. The second list holds names, which
 // may stay as they are.
-export const TEXTS = ['title', 'text', 'label', 'line', 'what', 'why', 'part', 'kindNote', 'dates', 'date', 'period', 'status', 'next', 'before', 'now', 'caption', 'alt', 'intro', 'description', 'company', 'org'];
-export const NAMES = ['name', 'strong', 'value', 'skills'];
+export const TEXTS = ['title', 'text', 'label', 'line', 'what', 'why', 'part', 'kindNote', 'dates', 'date', 'period', 'status', 'next', 'before', 'now', 'caption', 'alt', 'intro', 'description', 'where', 'points', 'org'];
+export const NAMES = ['name', 'value', 'skills', 'company'];
 
 // A copy of some data with every text in the language of the page.
 export function localize<V>(lang: Lang, value: V): V {
