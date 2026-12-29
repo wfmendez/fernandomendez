@@ -1,0 +1,49 @@
+/* Motion of the drawings in PrivateScenes.tsx. It only runs inside .alive[data-on],
+   once, and ends in the still drawing. --d is when a part moves, --t for how long,
+   --x and --y how far away it is. */
+
+.alive[data-on] .ps-draw { stroke-dasharray: 1; animation: go var(--t, 1s) var(--d, 0s) linear both; }
+.alive[data-on] .ps-in { animation: ps-in 0.3s var(--d, 0s) both; }
+/* Parts that the finished drawing no longer has. */
+.alive[data-on] .ps-gone { animation: ps-gone 0.25s var(--d, 0s) both; }
+
+/* Two axes with their own pace make a curved flight. */
+.alive[data-on] .ps-x { animation: ps-x var(--t, 1s) var(--d, 0s) linear both; }
+.alive[data-on] .ps-y { animation: ps-y var(--t, 1s) var(--d, 0s) cubic-bezier(0.333, 0, 0.667, 1) both; }
+.alive[data-on] .ps-up { animation: ps-y var(--t, 1s) var(--d, 0s) cubic-bezier(0.2, 0.7, 0.5, 1) both; }
+.alive[data-on] .ps-side { animation: ps-x 0.6s var(--d, 0s) cubic-bezier(0.5, 0, 0.7, 1) both; }
+.alive[data-on] .ps-climb { animation: ps-y 0.6s var(--d, 0s) cubic-bezier(0.3, 0, 0.4, 1) both; }
+.alive[data-on] .ps-slide { animation: ps-slide 0.75s var(--d, 0s) cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+.alive[data-on] .ps-knock { animation: ps-knock 0.75s var(--d, 0s) both; }
+.alive[data-on] .ps-back { animation: ps-back 0.9s var(--d, 0s) ease-in-out both; }
+.alive[data-on] .ps-drop { animation: pop 0.4s var(--d, 0s) cubic-bezier(0.3, 1.5, 0.6, 1) both; }
+.alive[data-on] .ps-wave { transform-box: fill-box; transform-origin: center; animation: ps-wave 0.35s var(--d, 0s) ease-out both; }
+.alive[data-on] .ps-hand { transform-origin: 168px 433px; animation: ps-hand 3.3s linear both; }
+.alive[data-on] .ps-shake { animation: ps-shake 0.5s var(--d, 0s) both; }
+.alive[data-on] .ps-grow { transform-box: fill-box; transform-origin: bottom; animation: ps-grow 0.55s var(--d, 0s) cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.alive[data-on] .ps-budget { animation: ps-budget 4.6s linear both; }
+
+@keyframes ps-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ps-gone { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ps-x { from { transform: none; } to { transform: translateX(var(--x)); } }
+@keyframes ps-y { from { transform: none; } to { transform: translateY(var(--y)); } }
+@keyframes ps-slide { from { transform: translate(var(--x), var(--y)); } to { transform: none; } }
+@keyframes ps-knock { 0%, 100% { transform: none; } 32% { transform: translateX(-52px); } 46% { transform: translateX(-40px); } 58% { transform: translateX(-52px); } }
+/* It looks out of the database and has to go back in. */
+@keyframes ps-back { 0%, 100% { transform: none; } 45%, 60% { transform: translateX(134px); } }
+@keyframes ps-wave { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes ps-hand { from { transform: none; } to { transform: rotate(720deg); } }
+@keyframes ps-shake { 0%, 100% { transform: none; } 20% { transform: translateY(7px); } 50% { transform: translateY(-4px); } 75% { transform: translateY(3px); } }
+@keyframes ps-grow { from { transform: scaleY(0); } to { transform: none; } }
+/* It tries the short cut, comes back and then takes the whole way. */
+@keyframes ps-budget {
+  0%, 6% { transform: translateY(-244px); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6); }
+  16% { transform: translateY(-190px); }
+  20% { transform: translateY(-204px); }
+  24% { transform: translateY(-190px); }
+  34%, 40% { transform: translateY(-244px); }
+  64.57% { transform: translate(552px, -244px); }
+  75.43% { transform: translate(552px, 0); }
+  100% { transform: none; }
+}

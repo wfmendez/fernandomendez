@@ -1,108 +1,61 @@
-# Fernando Mendez — Portfolio
+# Fernando Mendez: portfolio
 
-A developer portfolio built with **Next.js (App Router) + TypeScript**. The home page is a ride:
-one railway in 3D, driven by scroll, that crosses a real place for each project (Miami, Lima, Utah,
-Madrid, the Andes, Cambridge, Caracas) and then shows the project in its own colours. The other
-pages are a working notebook ("Cuaderno"): ruled paper, ink, a red margin line and handwritten
-notes, with a logbook of how each project was built.
+The home page is a gallery of projects. Each one opens a page with what it does, my part, the numbers,
+short recordings of the product, what went well and what went wrong. In English, Spanish and Portuguese.
+Built with **Next.js (App Router) and TypeScript**, and plain CSS. The only browser code of its own plays the
+recordings and the drawings when they come into view.
 
 ```
-├── ride/                  # The home page: a page of its own, in plain HTML, CSS and JavaScript
-│   ├── src/shell.html     # Its words, one section for each stop
-│   ├── src/style.css      # Its styles, with a panel in the colours of each project
-│   ├── src/places/        # One file for each place on the line
-│   ├── src/*.js           # The engine (three.js), the ride, the passages, the sound
-│   ├── img/               # Screenshots in the panels, and a still of each stop for browsers without WebGL
-│   ├── build.mjs          # Joins it all into public/ride/<hash>/ and .ride/home.html
-│   └── stills.mjs         # Makes the stills again after a place changes
 ├── app/
-│   ├── route.ts           # Home: answers with the ride and adds the site's metadata
-│   ├── layout.tsx         # Layout of the other pages: fonts, shared metadata, page effects
-│   ├── globals.css        # Styles of the other pages (responsive, reduced motion, touch)
-│   ├── about/page.tsx     # About: bio, skills, experience, education, service
-│   ├── archive/           # Full project + work history tables (page.tsx, archive.css)
-│   ├── work/[slug]/       # Project logbooks (case studies) generated from data/cases.ts
-│   ├── not-found.tsx      # Branded 404
-│   ├── robots.ts          # /robots.txt
-│   └── sitemap.ts         # /sitemap.xml
-├── components/            # Navbar, Footer, CommandPalette, CodeBlock, HandNote, icons…
-├── data/                  # Page content: projects, case logbooks, experience, skills, site constants
-├── assets/projects/       # Project screenshots (imported by data/cases.ts)
-├── lib/                   # Scroll effects and small helpers
-├── public/assets/         # Favicon + social share image
-└── next.config.ts         # Security/cache headers and redirects from the old *.html URLs
+│   ├── (en)/              # The English pages, without a prefix: /, /about, /work/…
+│   ├── [lang]/            # The same pages in Spanish and Portuguese: /es, /pt
+│   ├── globals.css        # All the styles
+│   └── global-not-found.tsx, robots.ts, sitemap.ts
+├── views/                 # The pages themselves, shared by the three languages
+├── components/            # Navbar, Footer, ProjectTile, Clip (a recording), Scenes, ProjectArt and
+│                          # PrivateScenes (drawings), BuildLog, Versions, Sequel, CodeBlock, icons
+├── data/                  # Every text in English
+│   ├── projects.ts        # Texts, numbers and colours of each project, in the order of the gallery
+│   ├── pictures.ts        # Its pictures
+│   ├── scenes.ts          # Its recordings, with a title and a sentence
+│   ├── scenes-private.ts  # The drawings that take their place when the system is private
+│   ├── cases.ts           # The step-by-step log that some projects have (two are in case-*.ts)
+│   ├── versions.ts        # Every design a site has had, when it changed face several times
+│   ├── experience.ts, about.ts, site.ts
+├── content/               # es.json and pt.json: from each English text to its translation
+├── lib/i18n.ts            # Finds the translation and builds the addresses of each language
+├── scripts/texts.mjs      # Lists the texts that have no translation
+├── assets/projects/       # Screenshots
+├── public/clips/          # Recordings: a webm, an mp4 and a first picture for each one
+└── next.config.ts         # Headers and redirects from old addresses
 ```
 
-### Changing the ride
+## Add or change a project
 
-`npm run dev` and `npm run build` join the ride first. After editing something in `ride/` while the
-dev server runs, run `npm run ride` and reload.
+1. Edit `data/projects.ts`. Rows of two and three take turns in the gallery, and the last rows adapt to
+   the number of projects.
+2. Put a screenshot in `assets/projects/` and name it in `data/pictures.ts`. A private project can have a
+   drawing in `components/ProjectArt.tsx` instead.
+3. Optionally add recordings to `public/clips/` and `data/scenes.ts`, and a log to `data/cases.ts`. A good
+   first draft of the log comes from the project's history: `git log --reverse --date=short --format='%ad %s'`.
+   Browsers keep the files of `/clips` for a week, so give a new recording a new name.
+4. Run `npm run texts` and add the new texts to `content/es.json` and `content/pt.json`. The build stops
+   if one is missing.
 
-After changing how a place looks, make its stills again (needs Edge or Chrome installed):
-
-```bash
-node ride/build.mjs --out ride/.preview/viaje.html
-node ride/stills.mjs
-```
-
-For the other pages most edits happen in `data/`: add a project to `data/projects.ts` or a role to
-`data/experience.ts` and the pages pick it up.
-
-### Adding a project logbook
-
-1. Add screenshots to `assets/projects/`.
-2. Add an entry to `data/cases.ts`: facts, stats, the week index and the dated log entries.
-   A good first draft comes from the project's history:
-   `git log --reverse --date=short --format='%ad %s'`. Keep the entries that tell a decision or a
-   visible change, and rewrite them in plain language.
-3. Link it from the project's panel in `ride/src/shell.html`.
-4. Optionally give an entry a `code` excerpt (file, language, caption and the real source). It is
-   highlighted at build time with Shiki, so the page ships no highlighting JavaScript.
-
----
-
-## 🖥️ Run locally
+## Run it
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
 ```
 
-Other scripts: `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`.
+Other scripts: `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`, `npm run texts`.
 
----
+## Picture for sharing
 
-## 🖼️ Social image
+`public/assets/og-projects.jpg` (1200×630), with `-es` and `-pt` versions. Files in `/assets` are cached for a
+year, so give new pictures a new name and change it in `views/share.ts` and `data/site.ts`.
 
-`public/assets/og-ride.jpg` (1200×630) is a picture of the first screen of the ride. Files in
-`/assets` are cached for a year, so give a new picture a new name and change it in `data/site.ts`.
-Verify the share preview with [opengraph.xyz](https://www.opengraph.xyz) after deploying.
+## Deploy
 
----
-
-## 🚀 Deploy
-
-- **Vercel:** import the repo at [vercel.com/new](https://vercel.com/new). `vercel.json` pins the
-  Next.js framework preset, so older project settings from the static-site days don't apply.
-- **Netlify:** connect the repo; `netlify.toml` sets the build command and Netlify applies
-  its Next.js runtime.
-
-Security and cache headers live in `next.config.ts`, so they apply on any host.
-
----
-
-## 🛠️ Tech
-
-Next.js · React · TypeScript · three.js · `next/font` (Bricolage Grotesque, Instrument Sans, JetBrains Mono,
-Caveat) · Shiki.
-
-Press <kbd>/</kbd> or <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> on any page but the home for the command palette.
-
-## ♿ Accessibility & performance notes
-
-- Respects `prefers-reduced-motion`: the ride changes stop by a dissolve, and reveals and smooth scrolling are turned off.
-- The ride is ordinary HTML first: without WebGL or JavaScript every stop is a section that can be read and followed by keyboard.
-- The picture lowers its own resolution on slower machines to stay smooth.
-- The command palette is a modal combobox: arrow keys move, Enter opens, Escape closes and returns focus.
-- Screenshots use `next/image` with blur placeholders and responsive sizes.
-- Decorative SVGs are hidden from screen readers; keyboard focus is visible throughout.
+Vercel builds the main branch. `netlify.toml` has the settings for Netlify.

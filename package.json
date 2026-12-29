@@ -3,19 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "ride": "node ride/build.mjs",
-    "dev": "npm run ride && next dev",
-    "build": "npm run ride && next build",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "texts": "node --no-warnings scripts/texts.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "shiki": "^3.23.0",
-    "three": "0.160.1"
+    "shiki": "^3.23.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.3",

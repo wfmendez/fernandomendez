@@ -1,58 +1,25 @@
-import CurrentYear from './CurrentYear';
-import Logo from './Logo';
-import { GITHUB_URL } from '@/data/site';
+import { CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, PHONE_DISPLAY, WHATSAPP_URL } from '@/data/site';
+import { say, type Lang } from '@/lib/i18n';
+import { FileIcon, GitHubIcon, LinkedInIcon, WhatsAppIcon } from './icons';
 
-const REPO_URL = `${GITHUB_URL}/fernandomendez`;
-const sha = process.env.BUILD_SHA ?? '';
-const built = process.env.BUILD_DATE
-  ? new Date(process.env.BUILD_DATE).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-  : '';
-
-type Props = {
-  // When set, the brand links there (e.g. back to home).
-  brandHref?: string;
-  // In-page anchor for the "Back to top" link; omitted hides the link.
-  topHref?: string;
-};
-
-export default function Footer({ brandHref, topHref }: Props) {
-  const brand = (
-    <>
-      <Logo size={30} />
-      <span>Fernando Mendez</span>
-    </>
-  );
-
+// Contact and footer in one: every page ends with a way to write.
+export default function Footer({ lang }: { lang: Lang }) {
+  const t = say(lang);
   return (
-    <footer id="footer">
-      <div className="container">
-        <div className="footer-inner">
-          {brandHref ? (
-            <a href={brandHref} className="footer-brand">{brand}</a>
-          ) : (
-            <div className="footer-brand">{brand}</div>
-          )}
-          <p className="footer-copy">
-            Written and built between Venezuela and Czechia · <CurrentYear />
-          </p>
-          <p className="footer-build">
-            {sha && (
-              <>
-                Built from{' '}
-                <a href={`${REPO_URL}/commit/${sha}`} target="_blank" rel="noopener noreferrer">
-                  {process.env.BUILD_REF}@{sha.slice(0, 7)}
-                </a>
-                {built && <> on {built}</>} ·{' '}
-              </>
-            )}
-            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">Source</a> · Next.js, no trackers
-          </p>
-          {topHref && (
-            <div className="footer-links">
-              <a href={topHref}>Back to top ↑</a>
-            </div>
-          )}
-        </div>
+    <footer className="site-foot" id="contact">
+      <div className="wrap">
+        <h2>{t('Hiring, or need something built? Write to me.')}</h2>
+        <a className="foot-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <ul className="contact-links">
+          <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{PHONE_DISPLAY}</a></li>
+          <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"><LinkedInIcon />LinkedIn</a></li>
+          <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer"><GitHubIcon />GitHub</a></li>
+          <li><a href={CV_URL} download><FileIcon />{t('Download CV')}</a></li>
+        </ul>
+        <p className="foot-note">
+          Fernando Mendez, Caracas, Venezuela.{' '}
+          <a href={`${GITHUB_URL}/fernandomendez`} target="_blank" rel="noopener noreferrer">{t('See the code of this site')}</a>.
+        </p>
       </div>
     </footer>
   );

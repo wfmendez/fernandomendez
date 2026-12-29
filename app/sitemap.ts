@@ -1,19 +1,16 @@
 import type { MetadataRoute } from 'next';
-import { cases, datedCases } from '@/data/cases';
+import { projects } from '@/data/projects';
 import { SITE_URL } from '@/data/site';
+import { href, htmlLang, langs } from '@/lib/i18n';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // The archive changes whenever a logbook does.
-  const latest = datedCases.map(c => c.updated).sort().at(-1);
-  return [
-    { url: `${SITE_URL}/`, lastModified: '2026-12-25', changeFrequency: 'monthly', priority: 1.0 },
-    { url: `${SITE_URL}/about`, lastModified: '2026-09-30', changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${SITE_URL}/archive`, lastModified: latest, changeFrequency: 'monthly', priority: 0.8 },
-    ...cases.map(c => ({
-      url: `${SITE_URL}/work/${c.slug}`,
-      lastModified: c.updated,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
+  const pages = [
+    { path: '/', priority: 1 },
+    { path: '/about', priority: 0.8 },
+    ...projects.map(p => ({ path: `/work/${p.slug}`, priority: 0.7 })),
   ];
+  return pages.flatMap(({ path, ...rest }) => {
+    const languages = Object.fromEntries(langs.map(l => [htmlLang[l], SITE_URL + href(l, path)]));
+    return langs.map(l => ({ url: SITE_URL + href(l, path), ...rest, alternates: { languages } }));
+  });
 }

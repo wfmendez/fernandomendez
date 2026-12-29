@@ -1,9 +1,9 @@
 export const SITE_URL = 'https://www.fernandomendez.online';
 export const SITE_NAME = 'Fernando Mendez';
-export const SITE_TITLE = 'Fernando Mendez — AI Product Engineer';
-export const OG_IMAGE = `${SITE_URL}/assets/og-ride.jpg`;
-// A page that sets its own openGraph replaces the layout's, image included.
-export const OG_IMAGES = [{ url: OG_IMAGE, width: 1200, height: 630, type: 'image/jpeg', alt: 'Fernando Mendez, AI product engineer in Caracas, Venezuela: a railway crossing a pink lake at sunset' }];
+export const SITE_TITLE = 'Fernando Mendez, AI product engineer';
+export const OG_IMAGE = `${SITE_URL}/assets/og-projects.jpg`;
+
+export const OG_SITE = { siteName: SITE_NAME, locale: 'en_US' };
 
 export const EMAIL = 'wuillian.f.mendez@gmail.com';
 export const PHONE_DISPLAY = '+58 414 489 6306';
@@ -33,5 +33,3 @@ export const websiteRef = {
   name: SITE_TITLE,
   url: `${SITE_URL}/`,
 };
-
-export type NavItem = { href: string; label: string };
