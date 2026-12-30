@@ -40,22 +40,24 @@ export default function Clip({ clip, labels, priority }: { clip: ClipFile; label
     <div className="clip" style={{ aspectRatio: `${clip.width} / ${clip.height}` }}>
       {/* The first picture sits behind the video, which is empty until it plays.
           Unlike a poster, it can wait until it is near the screen. */}
-      <Image src={`/clips/${clip.name}.jpg`} alt="" fill priority={priority} sizes={clip.height > clip.width ? '280px' : '(max-width: 820px) 100vw, 60vw'} />
-      <video
-        ref={video}
-        width={clip.width}
-        height={clip.height}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-label={clip.alt}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      >
-        <source src={`/clips/${clip.name}.webm`} type='video/webm; codecs="av01.0.08M.08"' />
-        <source src={`/clips/${clip.name}.mp4`} type="video/mp4" />
-      </video>
+      <div className="clip-view">
+        <Image src={`/clips/${clip.name}.jpg`} alt="" fill priority={priority} sizes={clip.height > clip.width ? '280px' : '(max-width: 820px) 100vw, 60vw'} />
+        <video
+          ref={video}
+          width={clip.width}
+          height={clip.height}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={clip.alt}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        >
+          <source src={`/clips/${clip.name}.webm`} type='video/webm; codecs="av01.0.08M.08"' />
+          <source src={`/clips/${clip.name}.mp4`} type="video/mp4" />
+        </video>
+      </div>
       <button type="button" onClick={toggle} aria-label={playing ? labels.pause : labels.play}>
         {playing ? <PauseIcon /> : <PlayIcon />}
       </button>

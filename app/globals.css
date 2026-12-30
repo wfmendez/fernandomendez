@@ -126,6 +126,8 @@ h3 { letter-spacing: -0.008em; }
 .scene.phone .clip button { right: 6px; bottom: 6px; }
 .scene-art svg { width: 100%; height: auto; }
 .clip { position: relative; overflow: hidden; background: #0001; }
+/* Holds the first picture, so that it never grows out of the recording. */
+.clip-view { position: relative; width: 100%; height: 100%; }
 .clip img, .clip video { object-fit: cover; object-position: top; }
 .clip video { display: block; position: relative; width: 100%; height: 100%; }
 .clip button { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.72); color: #fff; cursor: pointer; opacity: 0.85; }
