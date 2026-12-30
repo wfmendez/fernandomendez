@@ -85,6 +85,21 @@ export const scenes: Record<string, { hero?: ClipFile; list: Scene[] }> = {
       },
     ],
   },
+  desligo: {
+    hero: { name: 'desligo-hero', width: 1040, height: 650, alt: 'Recording: the first panel of the Desligo website, where a green valley changes to a beach and then to Machu Picchu', edge: true },
+    list: [
+      {
+        title: 'Each day is closer to the way out',
+        text: 'The app opens inside a cave. On day 1 the way out is a small light, and on day 30 the person is outside. I made the drawings with code.',
+        clip: { name: 'desligo-days', width: 1200, height: 750, alt: 'Animation: the same cave on days 1, 10, 20 and 30, with a way out that grows until the whole valley is seen' },
+      },
+      {
+        title: 'The website also says what the app does not do',
+        text: 'In the list of the Android app, a cross marks each thing it does not do. People know it before they pay.',
+        clip: { name: 'desligo-phone', width: 390, height: 780, alt: 'Recording: on a phone, the list of what the Android app does and does not do, then the Windows app above it, and back again' },
+      },
+    ],
+  },
   'cil': {
     hero: { name: 'cil-hero', width: 1040, height: 650, alt: 'Recording: a grammar topic is opened in Cíl, a wrong answer is checked, and the app shows the right one and explains the mistake' },
     list: [

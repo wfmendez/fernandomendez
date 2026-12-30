@@ -9,14 +9,14 @@ import { drawings } from './ProjectArt';
 
 export const tone = (p: Project) => ({ '--bg': p.tone[0], '--fg': p.tone[1] }) as CSSProperties;
 
-type Props = { lang: Lang; project: Project; lead?: boolean; wide?: boolean };
+type Props = { lang: Lang; project: Project; priority?: boolean };
 
-// One project in the gallery: its colours, its name and its real screen.
-export default function ProjectTile({ lang, project, lead, wide }: Props) {
+// A featured project: its colours, its name and its real screen, in large.
+export default function ProjectTile({ lang, project, priority }: Props) {
   const cover = pictures[project.slug]?.cover;
   const Drawing = drawings[project.slug];
   return (
-    <li id={project.slug} className={[lead && 'lead', wide && 'wide'].filter(Boolean).join(' ') || undefined}>
+    <li id={project.slug}>
       <Link href={href(lang, `/work/${project.slug}`)} className={cover || Drawing ? 'tile' : 'tile words'} style={tone(project)}>
         <div className="tile-words">
           <h3>{project.name}</h3>
@@ -28,8 +28,8 @@ export default function ProjectTile({ lang, project, lead, wide }: Props) {
               <Image
                 src={cover.src}
                 alt=""
-                priority={lead}
-                sizes={wide ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 33vw'}
+                priority={priority}
+                sizes="(max-width: 640px) 100vw, 50vw"
               />
             ) : Drawing && (
               <Alive><Drawing t={say(lang)} /></Alive>

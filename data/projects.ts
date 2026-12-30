@@ -1,7 +1,7 @@
 // Every project in the gallery and everything its page says, except pictures
 // (data/pictures.ts) and the step-by-step log that some of them have
-// (data/cases.ts). The order here is the order of the gallery; the first two
-// are shown larger.
+// (data/cases.ts). The order here is the order of the home page, where the
+// featured ones go first and large.
 
 export const kinds = {
   client: 'Client work',
@@ -14,6 +14,7 @@ export type Note = { title: string; text: string };
 
 export type Project = {
   slug: string;
+  featured?: boolean;
   name: string;
   line: string;
   kind: Kind;
@@ -52,6 +53,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'collab-map',
+    featured: true,
     name: 'Collab Map and Spotters',
     line: 'A map of 5,000+ stores for a field team, and the phone app born from it',
     kind: 'client',
@@ -125,6 +127,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sally-dress',
+    featured: true,
     name: 'Sally Dress',
     line: 'The online shop of a women’s dress brand in Peru, with an AI assistant',
     kind: 'client',
@@ -178,6 +181,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'trayecto',
+    featured: true,
     name: 'Trayecto',
     line: 'An AI career platform for people in Latin America who want a remote job',
     kind: 'own',
@@ -232,6 +236,63 @@ export const projects: Project[] = [
       },
     ],
     next: 'I built an agent that guides the job search week by week, and only administrators can see it for now. Its weekly plan comes from rules, not from AI.',
+  },
+  {
+    slug: 'desligo',
+    featured: true,
+    name: 'Desligo',
+    line: 'An app for Windows and Android that blocks pornography, for adults who have decided to quit',
+    kind: 'own',
+    dates: 'Dec 2026 to today',
+    status: 'On sale',
+    url: 'https://desligo.com',
+    tone: ['#a9d2ff', '#2a1236'],
+    what: 'Desligo blocks adult sites on Windows computers and Android phones. On Windows it also checks searches and closes adult games and programs. There the person can seal the app too, and then removing it takes a request and a wait of 7 days. Both versions count the days without pornography and offer a one-minute breathing pause. It is not a treatment, and it does not replace a professional.',
+    why: 'I believe that nobody should have to depend only on willpower. Desligo puts a barrier in the hardest moment and stays with the person day by day, without guilt.',
+    part: 'I founded it and I made it alone: the idea, the brand, both apps, the online shop and the website in three languages. I work with AI coding assistants, and I decide every change. I also take care of the sales and the customer support.',
+    stack: ['Flutter', 'Kotlin', 'C#', '.NET 10', 'JavaScript', 'Cloudflare Workers', 'Cloudflare D1', 'Python'],
+    numbers: [
+      { value: '249', label: 'automated tests written for the two apps and the shop' },
+      { value: '2,613', label: 'shared test cases that check both the Kotlin and the C# code' },
+      { value: '3', label: 'languages on the website and in the shop' },
+      { value: '76', label: 'commits from December 22 to 29, 2026' },
+    ],
+    good: [
+      {
+        title: 'Two apps, one set of cases',
+        text: 'The code for the rules is written twice, in Kotlin for Android and in C# for Windows, and both versions are tested with the same cases. The Android app on sale uses only part of these rules: it does not read words, and Cloudflare’s family filter decides which sites to block.',
+      },
+      {
+        title: 'No account to create',
+        text: 'The device shows a short code, the shop signs it with an end date, and the app checks that signature by itself. If someone stops paying, the protection stays on.',
+      },
+      {
+        title: 'A relapse does not erase the progress',
+        text: 'The day count starts again, but the places and badges already earned stay. The app saves only the first and the last relapse date, so there is no list of them.',
+      },
+      {
+        title: 'The limits are on the sales page',
+        text: 'The page says that Desligo does not block everything, that it can be removed and that it does not replace a professional. People can read this before they pay.',
+      },
+    ],
+    bad: [
+      {
+        title: 'The Android app does less than I planned',
+        text: 'My full Android version needs a special permission to read words and searches. Google’s guidance says that apps with this permission can be blocked when they are downloaded from the internet, so I made a lighter version for the public.',
+      },
+      {
+        title: 'The filter stopped searches for help',
+        text: 'The first version already allowed some searches for help, but it stopped many others about recovery, because one word was enough to block them. I corrected it the same day by adding more phrases to the allowed list. The list is not complete.',
+      },
+      {
+        title: 'A guided conversation that I removed',
+        text: 'I added a written conversation with buttons for difficult moments, and three days later I took it out because it did not make sense to me. I kept something simpler: call or write to someone you trust.',
+      },
+      {
+        title: 'Turning on the Android filter was confusing',
+        text: 'In a test on a phone, the steps led to the wrong screen in the settings. I rewrote them with the exact names that Android shows, and now the app warns the person if the filter is not on.',
+      },
+    ],
   },
   {
     slug: 'sce-core',

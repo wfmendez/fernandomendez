@@ -5,7 +5,9 @@ import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
+import ProjectCard from '@/components/ProjectCard';
 import ProjectTile from '@/components/ProjectTile';
+import { GitHubIcon } from '@/components/icons';
 import { projects } from '@/data/projects';
 import { GITHUB_URL, OG_SITE, SITE_TITLE, personJsonLd, websiteRef } from '@/data/site';
 import { alternates, href, localize, ogLocale, say, type Lang } from '@/lib/i18n';
@@ -24,22 +26,9 @@ export function homeMetadata(lang: Lang): Metadata {
   };
 }
 
-// Rows of two and three projects take turns. The last rows adapt, so the gallery
-// never ends with a hole.
-function rowSizes(count: number) {
-  const sizes: number[] = [];
-  let left = count;
-  for (let size = 2; left > 0; size = 5 - size) {
-    const row = left === 4 ? 2 : left <= 3 ? left : size;
-    sizes.push(...Array<number>(row).fill(row));
-    left -= row;
-  }
-  return sizes;
-}
-
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = say(lang);
-  const sizes = rowSizes(projects.length);
+  const all = localize(lang, projects);
   return (
     <>
       <JsonLd data={[personJsonLd, { '@context': 'https://schema.org', ...websiteRef }]} />
@@ -58,12 +47,24 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <section className="projects" id="projects" aria-labelledby="projects-title">
           <h2 id="projects-title" className="sr-only">{t('Projects')}</h2>
           <ul className="wrap gallery">
-            {localize(lang, projects).map((p, i) => <ProjectTile key={p.slug} lang={lang} project={p} lead={i < 2} wide={sizes[i] < 3} />)}
+            {all.filter(p => p.featured).map((p, i) => <ProjectTile key={p.slug} lang={lang} project={p} priority={i < 2} />)}
           </ul>
-          <p className="wrap more">
-            {t('These are the ones I would show you first.')}{' '}
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">{t('My public code is on GitHub')}</a>.
-          </p>
+        </section>
+
+        <section className="wrap others" aria-labelledby="others-title">
+          <h2 id="others-title">{t('More projects')}</h2>
+          <ul>
+            {all.filter(p => !p.featured).map(p => <ProjectCard key={p.slug} lang={lang} project={p} />)}
+            <li>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="card">
+                <div className="card-art line" aria-hidden="true"><GitHubIcon /></div>
+                <div>
+                  <h3>{t('My public code')}</h3>
+                  <p>{t('The repositories that anyone can read, on GitHub')}</p>
+                </div>
+              </a>
+            </li>
+          </ul>
         </section>
 
         <AutomationList lang={lang} />

@@ -32,8 +32,8 @@ recordings and the drawings when they come into view.
 
 ## Add or change a project
 
-1. Edit `data/projects.ts`. Rows of two and three take turns in the gallery, and the last rows adapt to
-   the number of projects.
+1. Edit `data/projects.ts`. The projects with `featured: true` are shown large at the top of the home page, and the rest go
+   below as small cards. Four or five featured ones look best.
 2. Put a screenshot in `assets/projects/` and name it in `data/pictures.ts`. A private project can have a
    drawing in `components/ProjectArt.tsx` instead.
 3. Optionally add recordings to `public/clips/` and `data/scenes.ts`, and a log to `data/cases.ts`. A good

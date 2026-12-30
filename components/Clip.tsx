@@ -4,7 +4,8 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { PauseIcon, PlayIcon } from './icons';
 
-export type ClipFile = { name: string; width: number; height: number; alt: string };
+// `edge` draws a thin line around a recording that has the colour of the page.
+export type ClipFile = { name: string; width: number; height: number; alt: string; edge?: boolean };
 
 export type PlayLabels = { play: string; pause: string };
 
@@ -37,7 +38,7 @@ export default function Clip({ clip, labels, priority }: { clip: ClipFile; label
   };
 
   return (
-    <div className="clip" style={{ aspectRatio: `${clip.width} / ${clip.height}` }}>
+    <div className={clip.edge ? 'clip edge' : 'clip'} style={{ aspectRatio: `${clip.width} / ${clip.height}` }}>
       {/* The first picture sits behind the video, which is empty until it plays.
           Unlike a poster, it can wait until it is near the screen. */}
       <div className="clip-view">

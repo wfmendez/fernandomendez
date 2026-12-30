@@ -1,5 +1,8 @@
 import type { StaticImageData } from 'next/image';
 import amarhte from '@/assets/projects/cover-amarhte.jpg';
+import desligo from '@/assets/projects/cover-desligo.jpg';
+import desligoAndroid from '@/assets/projects/desligo-android.png';
+import desligoWindows from '@/assets/projects/desligo-windows.png';
 import astromed from '@/assets/projects/cover-astromed.jpg';
 import fios from '@/assets/projects/cover-entre-fios.jpg';
 import estaca from '@/assets/projects/cover-estaca-caracas.jpg';
@@ -28,6 +31,13 @@ export const pictures: Record<string, { cover?: Picture; more?: Shown[]; after?:
   },
   'sally-dress': { cover: { src: sally, alt: 'A dress page of the Sally Dress shop: photos of a pink dress, sizes and the buy buttons' } },
   trayecto: { cover: { src: trayecto, alt: 'Trayecto home page: "Your future has no borders" beside a globe of dots' } },
+  desligo: {
+    cover: { src: desligo, alt: 'The end of the Desligo website: "Let\'s go outside, the world is waiting for you" over a green valley with a yellow tree and a lake' },
+    more: [
+      { src: desligoWindows, alt: 'The pause on Windows: the way out of a cave, the words "Breathe in" and a timer at 59 seconds', caption: 'The pause on Windows: one minute to breathe' },
+      { src: desligoAndroid, alt: 'The Android app on day 5: a dark cave with a bright valley at the way out', caption: 'The Android app on day 5' },
+    ],
+  },
   'tina-cabrera': {
     cover: { src: tina, alt: 'Tina Cabrera home page: the salon behind the title "Tu belleza, en buenas manos"' },
     more: [

@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image';
 import appAbundance from '@/assets/logos/app-abundance.png';
 import collab from '@/assets/logos/collab-collective.png';
 import cumorah from '@/assets/logos/cumorah-academy.png';
+import desligo from '@/assets/logos/desligo.png';
 import devAccelerator from '@/assets/logos/devaccelerator.png';
 import ferreNewlink from '@/assets/logos/ferre-newlink.png';
 import hutrit from '@/assets/logos/hutrit.png';
@@ -80,6 +81,25 @@ export const experience: Job[] = [
     ],
     projects: ['trayecto'],
     skills: ['Next.js', 'TypeScript', 'Supabase', 'Vercel AI SDK'],
+  },
+  {
+    company: 'Desligo',
+    where: 'Caracas, Venezuela, remote',
+    logo: desligo,
+    roles: [
+      {
+        title: 'Founder',
+        period: 'Dec 2026 to Present',
+        points: [
+          'Created Desligo, an app that blocks pornography on Windows computers and Android phones and offers a one-minute pause in difficult moments.',
+          'Built the Android app with Flutter and Kotlin, and the Windows app with C# and .NET.',
+          'Built its own online shop on Cloudflare Workers, with signed activation codes and automatic emails.',
+          'In charge of the product, the sales and the customer support.',
+        ],
+      },
+    ],
+    projects: ['desligo'],
+    skills: ['Flutter', 'Kotlin', 'C#', '.NET', 'Cloudflare Workers'],
   },
   {
     company: 'Hutrit',
