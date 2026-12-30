@@ -50,6 +50,7 @@ h3 { letter-spacing: -0.008em; }
 .intro { padding-block: clamp(28px, 4.4vw, 60px) clamp(32px, 4vw, 52px); display: grid; gap: 26px; }
 .intro h1 { font-size: clamp(2.35rem, 5.3vw, 4.7rem); max-width: 17em; }
 .intro p { font-size: clamp(1.08rem, 1.5vw, 1.3rem); max-width: 40em; color: var(--soft); }
+.intro .years strong { display: block; font-size: clamp(1.32rem, 2.7vw, 2.3rem); font-weight: 640; line-height: 1.25; letter-spacing: 0; color: var(--ink); }
 
 .projects { scroll-margin-top: 12px; }
 .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 26px); }

@@ -1140,5 +1140,9 @@
   "After the projects come": "Depois dos projetos vêm",
   "three automations": "três automações",
   "They follow fixed rules. For my work with AI, see": "Seguem regras fixas. Para ver meu trabalho com IA, abra",
-  "and": "e"
+  "and": "e",
+  "{years} years of experience": "{years} anos de experiência",
+  "{years} years and 1 month of experience": "{years} anos e 1 mês de experiência",
+  "{years} years and {months} months of experience": "{years} anos e {months} meses de experiência",
+  "building websites and software since October 2022.": "criando sites e software desde outubro de 2022."
 }

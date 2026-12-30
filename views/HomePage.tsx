@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import AutomationList from '@/components/AutomationList';
 import ContactLinks from '@/components/ContactLinks';
+import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
@@ -46,6 +47,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <main>
         <div className="wrap intro">
           <h1>{t('I’m Fernando Mendez, an AI product engineer. I build the tools a business runs on.')}</h1>
+          <Experience t={t} />
           <p>
             {t('Based in Caracas (UTC−4). I work remotely and I’m open to relocation. Open any project below to see what it does, my part in it, what went well and what went wrong.')}{' '}
             {t('After the projects come')} <a href="#automations">{t('three automations')}</a>.
