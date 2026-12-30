@@ -11,6 +11,7 @@ export default function Navbar({ lang, path }: { lang: Lang; path: string }) {
       <Link href={href(lang, '/')} className="site-name">Fernando Mendez</Link>
       <nav aria-label={t('Main')}>
         <Link href={href(lang, '/#projects')}>{t('Projects')}</Link>
+        <Link className="not-phone" href={href(lang, '/#automations')}>{t('Automations')}</Link>
         <Link href={href(lang, '/about')}>{t('About')}</Link>
         <Link href="#contact">{t('Contact')}</Link>
       </nav>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import AutomationList from '@/components/AutomationList';
 import ContactLinks from '@/components/ContactLinks';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -46,7 +47,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap intro">
           <h1>{t('I’m Fernando Mendez, an AI product engineer. I build the tools a business runs on.')}</h1>
           <p>
-            {t('Based in Caracas (UTC−4). I work remotely and I’m open to relocation. Open any project below to see what it does, my part in it, what went well and what went wrong.')}
+            {t('Based in Caracas (UTC−4). I work remotely and I’m open to relocation. Open any project below to see what it does, my part in it, what went well and what went wrong.')}{' '}
+            {t('After the projects come')} <a href="#automations">{t('three automations')}</a>.
           </p>
           <ContactLinks t={t} />
         </div>
@@ -61,6 +63,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">{t('My public code is on GitHub')}</a>.
           </p>
         </section>
+
+        <AutomationList lang={lang} />
       </main>
       <Footer lang={lang} />
     </>

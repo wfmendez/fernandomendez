@@ -5,8 +5,8 @@ import './private-scenes.css';
 // Moving drawings of what the private systems do. They stand in for the
 // recordings that the public products have. Names and numbers are invented.
 // `t` puts the words in the language of the page. Without it they stay in English.
-type Words = { t?: T };
-const english: T = text => text;
+export type Words = { t?: T };
+export const english: T = text => text;
 
 const INK = '#0a0a0a';
 const LIME = '#cbff47';
@@ -17,7 +17,7 @@ const NAVY = '#12305c';
 const SEA = '#2f6fd6';
 
 // When a part moves (d), for how long (t) and from where (x, y).
-const at = (d: number, more: { t?: number; x?: number; y?: number } = {}) =>
+export const at = (d: number, more: { t?: number; x?: number; y?: number } = {}) =>
   ({
     '--d': `${d}s`,
     ...(more.t !== undefined && { '--t': `${more.t}s` }),
@@ -25,10 +25,11 @@ const at = (d: number, more: { t?: number; x?: number; y?: number } = {}) =>
     ...(more.y !== undefined && { '--y': `${more.y}px` }),
   }) as CSSProperties;
 
-function Art({ label, children }: { label: string; children: ReactNode }) {
+export function Art({ label, children }: { label: string; children: ReactNode }) {
   return (
     <svg viewBox="0 0 840 520" role="img" aria-label={label} fontWeight="700" style={{ fontFamily: 'var(--font)' }}>
-      {children}
+      {/* The label already tells it all, so the loose words are not read out. */}
+      <g aria-hidden="true">{children}</g>
     </svg>
   );
 }
