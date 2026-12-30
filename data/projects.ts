@@ -655,6 +655,57 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'entre-fios-e-trilhas',
+    name: 'Entre Fios & Trilhas',
+    line: 'A website and sign-up system for art and nature group trips in Brazil',
+    kind: 'client',
+    dates: 'Oct 2026 to Nov 2026',
+    status: 'Live',
+    url: 'https://www.entrefiosetrilhas.com',
+    tone: ['#2c6a4c', '#fbf8e6'],
+    what: 'A website in Portuguese for a brand that organises weekend group trips in Brazil. The name means “between threads and trails”, because the trips mix art and craft workshops with nature. Visitors read the plan of the next trip and answer a short questionnaire. A private panel lets the organiser follow each person.',
+    why: 'A group trip starts with knowing who wants to come. The form asks about hiking experience, interests, and food or health needs, so the organiser can put the group together and contact each person with the details.',
+    part: 'I designed and built it at NexDevp, the studio I co-founded, and I used Claude Code as my coding assistant. I applied the brand’s logo, colours and drawings to the site and the emails. Since November, releases go out through the brand’s own accounts.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Supabase', 'Resend', 'Vercel'],
+    numbers: [
+      { value: '7', label: 'stages to follow each person, waiting list included' },
+      { value: '6', label: 'email templates in the brand’s style' },
+      { value: '5', label: 'my merged pull requests' },
+    ],
+    good: [
+      {
+        title: 'Each answer becomes a record to follow',
+        text: 'I built a private panel with a page for each person: the answers, the stage, the notes and the history. The organiser can also send any of three emails already written, start a WhatsApp chat and download the list for Excel. The sign-in is a link sent by email, without a password.',
+      },
+      {
+        title: 'One failure does not lose an answer',
+        text: 'I built the form to save each answer in the database first and then email it to the organiser. If the database fails, the email still carries the full answer. If both fail, the visitor sees a message to try again or use WhatsApp.',
+      },
+      {
+        title: '3D that does not get in the way',
+        text: 'The page opens with coloured threads and mushrooms in 3D. That code loads apart from the rest of the page, stops drawing when it is off the screen, and stays still for people who ask their device for less motion.',
+      },
+    ],
+    bad: [
+      {
+        title: 'My first form only wrote to a log',
+        text: 'The first version went online in October with a form that only wrote answers to the server log, which the host deletes within a day. The code to email them was there, but not set up. In November I set up the emails and then added the database.',
+      },
+      {
+        title: 'My first texts talked about museums',
+        text: 'I wrote temporary texts about museums and galleries, but the art on these trips is in workshops inside the hotel. Those texts were online for almost four weeks. In November I rewrote the description, the section about art and some options of the form.',
+      },
+      {
+        title: 'My release was blocked',
+        text: 'On the brand’s hosting account, only its own members can publish, and I had not checked that. The host blocked a change I sent straight to the main branch. I undid it and sent it again as a pull request, and we have worked that way since.',
+      },
+      {
+        title: 'A new trip still needs a developer',
+        text: 'The dates and the plan live in one code file that the pages and the emails share. But the January trip is also written by hand in the form, the panel, one email, the new records and the picture for shared links. There are no automated tests either.',
+      },
+    ],
+  },
+  {
     slug: 'estaca-caracas',
     name: 'Estaca Caracas',
     line: 'A website for a group of church congregations in Caracas, with an AI assistant',

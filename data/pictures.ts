@@ -1,6 +1,7 @@
 import type { StaticImageData } from 'next/image';
 import amarhte from '@/assets/projects/cover-amarhte.jpg';
 import astromed from '@/assets/projects/cover-astromed.jpg';
+import fios from '@/assets/projects/cover-entre-fios.jpg';
 import estaca from '@/assets/projects/cover-estaca-caracas.jpg';
 import kenhion from '@/assets/projects/cover-kenhion-allen.jpg';
 import nexusdemy from '@/assets/projects/cover-nexusdemy.jpg';
@@ -46,6 +47,7 @@ export const pictures: Record<string, { cover?: Picture; more?: Shown[]; after?:
     cover: { src: nexusdemy, alt: 'Nexusdemy home page: "You understand English. Now speak it without freezing."' },
   },
   astromed: { cover: { src: astromed, alt: 'Astromed home page, in red: "Un universo de uniformes médicos para ti" beside five uniforms in different colours' } },
+  'entre-fios-e-trilhas': { cover: { src: fios, alt: 'Entre Fios & Trilhas home page: coloured threads and mushrooms in 3D above the name of the brand, beside a drawn trail' } },
   'kenhion-allen': { cover: { src: kenhion, alt: 'Kenhion Allen home page: the slogan "Más allá del límite" in gold beside an athlete on rings' } },
   'estaca-caracas': { cover: { src: estaca, alt: 'Estaca Caracas home page during Christmas, in red, with a Nativity scene and a button to see the concerts' } },
 };

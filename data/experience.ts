@@ -60,7 +60,7 @@ export const experience: Job[] = [
         ],
       },
     ],
-    projects: ['sally-dress', 'sce-core', 'tina-cabrera', 'amarhte', 'perez-rojas', 'astromed', 'casitas-cozumel', 'kenhion-allen'],
+    projects: ['sally-dress', 'sce-core', 'tina-cabrera', 'amarhte', 'perez-rojas', 'astromed', 'casitas-cozumel', 'entre-fios-e-trilhas', 'kenhion-allen'],
     skills: ['Next.js', 'Node.js', 'Flutter', 'PostgreSQL', 'AI Agents', 'n8n'],
   },
   {

@@ -130,6 +130,21 @@ export const scenes: Record<string, { hero?: ClipFile; list: Scene[] }> = {
       },
     ],
   },
+  'entre-fios-e-trilhas': {
+    hero: { name: 'entre-fios-hero', width: 1040, height: 650, alt: 'Recording: coloured 3D threads and mushrooms move above the name of the brand, then the page scrolls to two cards, one for threads and one for trails' },
+    list: [
+      {
+        title: 'Three days, three cards',
+        text: 'The section for the January 2027 trip opens with the hotel, the dates and the activities. Then each day of the trip has its own card, with what happens and when.',
+        clip: { name: 'entre-fios-trip', width: 1200, height: 750, alt: 'Recording: the section of the next trip, on the home page, scrolls from the hotel, the dates and the activities to the photos and the plan for Friday, Saturday and Sunday' },
+      },
+      {
+        title: 'Answers with one tap',
+        text: 'On a phone, the options are wide cards that turn pink when marked. Four taps give a hiking level, two interests and a yes to the January trip.',
+        clip: { name: 'entre-fios-phone', width: 390, height: 780, alt: 'Recording: on a phone, four options of the questionnaire are marked one by one and turn pink' },
+      },
+    ],
+  },
   'estaca-caracas': {
     hero: { name: 'estaca-caracas-hero', width: 1040, height: 650, alt: 'Recording: the Christmas page goes from the Nativity scene to the first concert, and the invitation opens in full' },
     list: [
